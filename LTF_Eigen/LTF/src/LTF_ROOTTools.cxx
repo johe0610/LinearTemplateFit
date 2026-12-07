@@ -424,11 +424,6 @@ double LTF_ROOTTools::makeErrorPlot(TCanvas& c, const char* ps_name, const char*
 	     error_up =	error;
              error_down	= -1*error;
            }
-	   //else if (source.find("templ_unc_PS")!= std::string::npos ) {
-	   //  error = fit.DeltaSysExt.find(source)->second(i);
-	   //  error_up =	error;
-           //  error_down	= -1*error;
-           //}
 	   else if (std::find(template_uncertainties.begin(), template_uncertainties.end(), source) != template_uncertainties.end()) {
 	     //else if (source.find("herwig")!= std::string::npos || source.find("hdamp")!= std::string::npos){
 	     error = fit.DeltaSysY.find(source)->second(i);
@@ -483,33 +478,44 @@ double LTF_ROOTTools::makeErrorPlot(TCanvas& c, const char* ps_name, const char*
 
          TGraphErrors *band = new TGraphErrors(nbins, xval, yval, xerr, yerr);
          band->SetFillColor(18);
-	 //h->SetBarOffset(0.05);
-	 //h->SetBarWidth(0.45);
 	 h->SetFillColor(kRed);
-         //h->SetLineColor(kRed);
 	 h->GetXaxis()->SetBinLabel(h->GetNbinsX(), "Total unc.");
          h->GetXaxis()->SetTickLength(0);
-         //h->GetXaxis()->LabelsOption("v");
 	 h->GetXaxis()->SetLabelOffset(999);
-	 for ( int i = 1; i <= h->GetYaxis()->GetNlabels(); i++ ) h->GetYaxis()->ChangeLabel(i,270, -1, 22);
-	 if ( nbins > 30 ) h->GetYaxis()->SetLabelOffset(.005);
-	 h->GetYaxis()->SetTitle("#Delta m_{t} [GeV]");
-	 h->GetYaxis()->RotateTitle();
+	 h->GetYaxis()->SetLabelOffset(999);
+	 h->GetYaxis()->SetTitle("");
 	 TH1D* h_sym = (TH1D*)h->Clone("h_sym");
-	 h_sym->Scale(-1);
+	 h->Scale(-1);
 	 h_sym->SetFillColor(kBlue);
 	 
 	 h_up->SetFillColor(kRed-9);
-         //h_up->SetLineColor(kGreen);
+	 h_up->Scale(-1);
 	 h_down->SetFillColor(kBlue-9);
-         //h_down->SetLineColor(kBlue);
-
-	 h->Draw("hist text");
+	 h_down->Scale(-1);
+	 
+	 h_sym->Draw("hist text");
 	 band->Draw("same 2");
 	 h_up->Draw("hist same");
          h_down->Draw("hist same");
 	 h->Draw("hist same");
 	 h_sym->Draw("hist same");
+
+	 TGaxis *yax = new TGaxis(0, +max_error, 0, -max_error, -max_error, max_error, 510, "+");
+	 yax->SetLabelFont(h->GetYaxis()->GetLabelFont());
+	 if ( nbins > 32 ) {
+	   yax->SetLabelSize(5);
+	   yax->SetTitleSize(5);
+	 }
+	 else {
+	   yax->SetLabelSize(12);
+           yax->SetTitleSize(12);
+         }
+	 yax->SetTitleFont(h->GetYaxis()->GetTitleFont());
+	 yax->SetTitleOffset(1.8);
+	 yax->SetTitle("#Delta m_{t} [GeV]");
+	 for (int i = 1; i <= 30; ++i) yax->ChangeLabel(i, 270, -1, 22);
+	 yax->Draw();
+
 	 
 	 for (int i = 1; i < nbins; i++) {
 	   TText *text = new TText();
@@ -522,30 +528,20 @@ double LTF_ROOTTools::makeErrorPlot(TCanvas& c, const char* ps_name, const char*
 	   
 	   if ( nbins > 32 ) {
 	     text->SetTextSize(5);
-	     text->SetText(h->GetBinCenter(i), -max_error+0.08, Form("%.2f", h->GetBinContent(i)));
+	     text->SetText(h->GetBinCenter(i), -max_error+0.08, Form("%.2f", h_sym->GetBinContent(i)));
 	     label->SetTextSize(5);
-	     label->SetText(h->GetBinCenter(i), max_error+0.05*max_error, h->GetXaxis()->GetBinLabel(i));//johannes this defines the x label offset
+	     label->SetText(h->GetBinCenter(i), max_error+0.14*max_error, h->GetXaxis()->GetBinLabel(i));//johannes this defines the x label offset
 	   }
 	   else {
-	     text->SetText(h->GetBinCenter(i), -max_error+0.1*max_error, Form("%.2f", h->GetBinContent(i)));
+	     text->SetText(h->GetBinCenter(i), -max_error+0.1*max_error, Form("%.2f", h_sym->GetBinContent(i)));
 	     label->SetText(h->GetBinCenter(i), max_error+0.02*max_error, h->GetXaxis()->GetBinLabel(i));
 	   }
 	   if ( fabs(h->GetBinContent(i)) >= 0.005 ) text->Draw("same");
 	   label->Draw("same");
 	 }
 	 
-	 //Double_t xmin = h->GetXaxis()->GetXmin();
-	 //Double_t xmax = h->GetXaxis()->GetXmax();
-	 //TGaxis *topAxis = new TGaxis(xmin, c.cd(2)->GetUymax(),
-	 //			      xmax, c.cd(2)->GetUymax(),
-	 //			      xmin, xmax, 510, "-");
-	 //topAxis->SetTitle("Top X axis");
-	 //topAxis->Draw("same");
-	 
 	 c.cd(1)->Update();
 	 c.cd(1)->RedrawAxis();
-	 //c.Print(ps_name);
-         //c.Clear();
 
 	 c.cd(2)->SetBottomMargin(0.59);
 	 c.cd(2)->SetTopMargin(0.01);
@@ -589,11 +585,10 @@ double LTF_ROOTTools::makeErrorPlot(TCanvas& c, const char* ps_name, const char*
          for ( long unsigned int j = 0; j < uncertainties.size(); j++ ) {
 	      h1->Fill(uncertainties[j].c_str(), fit.map_nuisance.find(uncertainties[j])->second.first);
 	      h1->SetBinError(j,fit.map_nuisance.find(uncertainties[j])->second.second);
-	      g->SetPoint(j, j+0.5, fit.map_nuisance.find(uncertainties[j])->second.first);
-	      g->SetPointError(j, 0, fit.map_nuisance.find(uncertainties[j])->second.second);
-	      //g->SetPoint(j, j+0.5, fit.map_nuisance.find(uncertainties[j])->second.first);
-	      //g->SetPointError(j, 0, fit.map_nuisance.find(uncertainties[j])->second.second);
-	      //g->SetPointError(j, fit.map_nuisance.find(uncertainties[j])->second.second / fit.DeltaSys.find(uncertainties[j])->second(i), 0);
+	      if ( fit.map_nuisance.find(uncertainties[j])->second.second > 0.01 ) {
+		g->SetPoint(j, j+0.5, -1*fit.map_nuisance.find(uncertainties[j])->second.first);
+		g->SetPointError(j, 0, fit.map_nuisance.find(uncertainties[j])->second.second);
+	      }
 	 }
          h1->SetBinContent(h1->GetNbinsX(), 0.);
          h1->GetXaxis()->SetBinLabel(h1->GetNbinsX(), "");
@@ -608,24 +603,26 @@ double LTF_ROOTTools::makeErrorPlot(TCanvas& c, const char* ps_name, const char*
 	 g->SetMarkerStyle(20);
          g->SetMarkerColor(kBlue);
 	 g->SetMarkerSize(0.8);
-	 if ( uncertainties.size() > 30 ) {
-           //h1->GetXaxis()->SetLabelSize(5);
-           //h1->GetXaxis()->SetTitleSize(5);
-	   //h1->GetXaxis()->SetTitleOffset(1.6);
-           h1->GetYaxis()->SetLabelSize(5);
-           h1->GetYaxis()->SetTitleSize(5);
-           h1->GetYaxis()->SetTitleOffset(1.6);
-	   //h1->GetYaxis()->SetLabelOffset(1);
-           g->SetMarkerSize(0.5);
-	 }
+	 if ( uncertainties.size() > 30 ) g->SetMarkerSize(0.5);
+         //  //h1->GetXaxis()->SetLabelSize(5);
+         //  //h1->GetXaxis()->SetTitleSize(5);
+	 //  //h1->GetXaxis()->SetTitleOffset(1.6);
+         //  h1->GetYaxis()->SetLabelSize(5);
+         //  h1->GetYaxis()->SetTitleSize(5);
+         //  h1->GetYaxis()->SetTitleOffset(1.6);
+	 //  //h1->GetYaxis()->SetLabelOffset(1);
+         //  g->SetMarkerSize(0.5);
+	 //}
 	 
          h1->GetXaxis()->SetTickLength(0);
          h1->GetXaxis()->SetLabelOffset(999);
-	 h1->GetYaxis()->SetTitle("(#hat{#Theta} - #Theta_{0}) / #Delta#Theta");
-	 for ( int i = 1; i <= h1->GetYaxis()->GetNlabels(); i++ ) h1->GetYaxis()->ChangeLabel(i,270, -1, 22);
-	 if (nbins > 30 ) h1->GetYaxis()->SetLabelOffset(0.005);
+	 //h1->GetYaxis()->SetTitle("(#hat{#Theta} - #Theta_{0}) / #Delta#Theta");
+	 //for ( int i = 1; i <= h1->GetYaxis()->GetNlabels(); i++ ) h1->GetYaxis()->ChangeLabel(i,270, -1, 22);
+	 //if (nbins > 30 ) h1->GetYaxis()->SetLabelOffset(0.005);
 	 h1->GetYaxis()->SetRangeUser(-3,3);
-	 h1->GetYaxis()->RotateTitle();
+	 h1->GetYaxis()->SetLabelOffset(999);
+	 h1->GetYaxis()->SetTitle("");
+	 //h1->GetYaxis()->RotateTitle();
 
          h1->Draw("hist e");
 	 band4->Draw("same 2");
@@ -637,7 +634,25 @@ double LTF_ROOTTools::makeErrorPlot(TCanvas& c, const char* ps_name, const char*
 	 //band->Draw("same 3");//("3 SAME");
 	 //g->Draw("same PE");
 
-         TLine* l = new TLine(0, 0, h1->GetNbinsX(), 0);
+	 TGaxis *yax1 = new TGaxis(0, 3, 0, -3, -3, 3, 510, "+");
+         yax1->SetLabelFont(h->GetYaxis()->GetLabelFont());
+         if ( nbins > 32 ) {
+           yax1->SetLabelSize(5);
+           yax1->SetTitleSize(5);
+         }
+         else {
+           yax1->SetLabelSize(12);
+           yax1->SetTitleSize(12);
+         }
+         yax1->SetTitleFont(h->GetYaxis()->GetTitleFont());
+         yax1->SetTitleOffset(1.8);
+         yax1->SetTitle("(#hat{#Theta} - #Theta_{0}) / #Delta#hat{#Theta}");
+         for (int i = 1; i <= 30; ++i) yax1->ChangeLabel(i, 270, -1, 22);
+         yax1->Draw();
+	 
+
+
+	 TLine* l = new TLine(0, 0, h1->GetNbinsX(), 0);
          l->SetLineStyle(3);
          l->Draw("same");
 	 gPad->RedrawAxis();
@@ -796,11 +811,10 @@ double LTF_ROOTTools::makeErrorPlotTemplate(TCanvas& c, const char* ps_name, con
    h->GetXaxis()->SetLabelSize(9);
    h->GetXaxis()->SetTitleSize(9);
    h->GetXaxis()->SetLabelOffset(.02);
-   h->GetYaxis()->SetLabelSize(9);
-   h->GetYaxis()->SetTitleSize(9);
-   //h->GetYaxis()->SetTitleOffset(1.5);
-   h->GetYaxis()->SetTitleOffset(1.3);
 
+   //h->GetYaxis()->SetLabelSize(9);
+   //h->GetYaxis()->SetTitleSize(9);
+   //h->GetYaxis()->SetTitleOffset(1.3);
    h->GetYaxis()->SetRangeUser(-max_error, max_error);
    h->SetBinContent(h->GetNbinsX(), std::sqrt(sum_error_sq));
    
@@ -820,26 +834,34 @@ double LTF_ROOTTools::makeErrorPlotTemplate(TCanvas& c, const char* ps_name, con
    }
    TGraphErrors *band = new TGraphErrors(nbins, xval, yval, xerr, yerr);
    band->SetFillColor(18);
-   //h->SetBarOffset(0.05);                                                                                                                                                                                                    
-   //h->SetBarWidth(0.45);                                                                                                                                                                                                     
    h->SetFillColor(kRed);
-   //h->SetLineColor(kRed);                                                                                                                                                                                                    
    h->GetXaxis()->SetBinLabel(h->GetNbinsX(), "Total unc.");
    h->GetXaxis()->SetTickLength(0);
-   //h->GetXaxis()->LabelsOption("v");                                                                                                                                                                                         
    h->GetXaxis()->SetLabelOffset(999);
-   for ( int i = 1; i <= h->GetYaxis()->GetNlabels(); i++ ) h->GetYaxis()->ChangeLabel(i,270, -1, 22);
-   h->GetYaxis()->SetTitle("#Delta m_{t} [GeV]");
-   h->GetYaxis()->RotateTitle();
+   h->GetYaxis()->SetLabelOffset(999);
+   h->GetYaxis()->SetTickLength(0);
+   h->GetYaxis()->SetTitle("");
+
    TH1D* h_sym = (TH1D*)h->Clone("h_sym");
-   h_sym->Scale(-1);
+   h->Scale(-1);
    h_sym->SetFillColor(kBlue);
    
    
-   h->Draw("hist text");
+   h_sym->Draw("hist text");
    band->Draw("same 2");
    h->Draw("hist same");
    h_sym->Draw("hist same");
+
+
+   TGaxis *yax = new TGaxis(0, +max_error, 0, -max_error, -max_error, max_error, 510, "+");
+   yax->SetLabelFont(h->GetYaxis()->GetLabelFont());
+   yax->SetLabelSize(9);
+   yax->SetTitleFont(h->GetYaxis()->GetTitleFont());
+   yax->SetTitleSize(9);
+   yax->SetTitleOffset(1.3);
+   yax->SetTitle("#Delta m_{t} [GeV]");
+   for (int i = 1; i <= 30; ++i) yax->ChangeLabel(i, 270, -1, 22);
+   yax->Draw();
    
    for (int i = 1; i < nbins; i++) {
      TText *text = new TText();
@@ -851,9 +873,9 @@ double LTF_ROOTTools::makeErrorPlotTemplate(TCanvas& c, const char* ps_name, con
      label->SetTextAngle(270);
      
      text->SetTextSize(9);
-     text->SetText(h->GetBinCenter(i), -max_error+0.08, Form("%.2f", h->GetBinContent(i)));
+     text->SetText(h->GetBinCenter(i), -max_error+0.08, Form("%.2f", h_sym->GetBinContent(i)));
      label->SetTextSize(9);
-     label->SetText(h->GetBinCenter(i), max_error+0.05*max_error, h->GetXaxis()->GetBinLabel(i));//johannes this defines the x label offset                                                                                  
+     label->SetText(h->GetBinCenter(i), max_error+0.07*max_error, h->GetXaxis()->GetBinLabel(i));//johannes this defines the x label offset                                                                                  
      
      
      if ( fabs(h->GetBinContent(i)) >= 0.005 ) text->Draw("same");
@@ -1216,7 +1238,7 @@ void LTF_ROOTTools::makeErrorPlotSingle(TCanvas& c1, const char* ps_name, const 
                                        "FAKES_Muon"};
 
   vector<string> other_uncertainties = {"LUMINOSITY",
-					"pseudoDataStat",
+					//"pseudoDataStat",
 					//"ttbar_normalization",
 					//"tW_normalization",
 					"STAT_MC",

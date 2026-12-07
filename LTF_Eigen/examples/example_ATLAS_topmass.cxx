@@ -104,9 +104,9 @@ int example_ATLAS_topmass() {
 //  if (fitMultipleObservables("plots/fit_rbj.ps",      {"rbj"},              {"r_bj"}     , 0, 0, 0, 0, 0) > 0) return 1; // 7 bins
 //  if (fitMultipleObservables("plots/fit_rbq.ps",      {"rbq"},              {"r_bq"}     , 0, 0, 0, 0, 0) > 0) return 1; // 7 bins
 
-  if (fitMultipleObservables("plots/fit_mbl_1_11.ps",         {"mbl_selected"},     {"m_bl"}     , 6, 0, 0, 0, 0) > 0) return 1;
-  if (fitMultipleObservables("plots/fit_mbl_mbw.ps",          {"mbl_selected", "mbwhad_selected"}, {"m_bl", "m_bw"}, 6, 3, 0, 2, 0) > 0) return 1;
-  if (fitMultipleObservables("plots/fit_mbl_mbw_mwbbl_yw.ps", {"mbl_selected", "mbwhad_selected", "mwhadbbl", "rapiditywhad"}, {"m_bl", "m_bw", "m_wbbl", "y_whad"}, 6, 3, 0, 2, 0) > 0) return 1;
+  if (fitMultipleObservables("plots/fit_inverted_mbl_1_11.ps",         {"mbl_selected"},     {"m_bl"}     , 6, 0, 0, 0, 0) > 0) return 1;
+  if (fitMultipleObservables("plots/fit_inverted_mbl_mbw.ps",          {"mbl_selected", "mbwhad_selected"}, {"m_bl", "m_bw"}, 6, 3, 0, 2, 0) > 0) return 1;
+  if (fitMultipleObservables("plots/fit_inverted_mbl_mbw_mwbbl_yw.ps", {"mbl_selected", "mbwhad_selected", "mwhadbbl", "rapiditywhad"}, {"m_bl", "m_bw", "m_wbbl", "y_whad"}, 6, 3, 0, 2, 0) > 0) return 1;
   
   //if (fitMultipleObservables("plots_data/fit_tt_NNLO_scaled_ywhad.ps",            {"rapiditywhad"},     {"y_whad"}   , 0, 0, 0, 0, 0) > 0) return 1; // 24 bins
   //if (fitMultipleObservables("plots_data/fit_tt_NNLO_scaled_mbl_1_11.ps",         {"mbl_selected"},     {"m_bl"}     , 6, 0, 0, 0, 0) > 0) return 1;
