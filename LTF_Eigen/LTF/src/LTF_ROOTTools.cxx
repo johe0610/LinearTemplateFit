@@ -364,8 +364,8 @@ double LTF_ROOTTools::makeErrorPlot(TCanvas& c, const char* ps_name, const char*
    double sum_error_up = 0;
    double sum_error_down = 0;
    double max_error = 1.05; // 2.5
-   vector<string> template_uncertainties = {"PS", "aS_up", "aS_down", "isr_aS_up", "isr_aS_down", "fsr_scale_up", "fsr_scale_down", "herwig", "hdamp",
-					    "pthard", "recoilToTop", "A14Var1Up", "A14Var1Down", "CR1", "CR2", "bquark_frag", "lineshape", "DS", "NNLO_tt",
+   vector<string> template_uncertainties = {"aS_up", "aS_down", "isr_aS_up", "isr_aS_down", "fsr_scale_up", "fsr_scale_down", "herwig", "hdamp",
+					    "pthard", "recoilToTop", "A14Var1Up", "A14Var1Down", "CR1", "CR2", "bquark_frag", "lineshape", "DS", "NNLO_tt", "xsec_up", "xsec_down",
 					    "muR_05_muF_05", "muR_05_muF_10", "muR_10_muF_05", "muR_10_muF_20", "muR_20_muF_10", "muR_20_muF_20",
 					    "PDF_90901", "PDF_90902", "PDF_90903", "PDF_90904", "PDF_90905", "PDF_90906", "PDF_90907", "PDF_90908",
 					    "PDF_90909", "PDF_90910", "PDF_90911", "PDF_90912", "PDF_90913", "PDF_90914", "PDF_90915", "PDF_90916",
@@ -684,6 +684,142 @@ double LTF_ROOTTools::makeErrorPlot(TCanvas& c, const char* ps_name, const char*
    return std::sqrt(sum_error);
 }
 
+double LTF_ROOTTools::makeErrorPlotTemplate(TCanvas& c, const char* ps_name, const char* title, const LTF::LiTeFit& fit) {
+  //int nPar = 1; //M.cols()-1;
+   double sum_error = 0; // this needs to be a vector in the case of more than 1 parameter
+   double max_error = 1.05; // 2.5
+   vector<string> template_uncertainties = {"aS_up", "aS_down", "isr_aS_up", "isr_aS_down", "fsr_scale_up", "fsr_scale_down", "herwig", "hdamp",
+                                            "pthard", "recoilToTop", "A14Var1Up", "A14Var1Down", "CR1", "CR2", "bquark_frag", "lineshape", "DS", "NNLO_tt", "xsec_up", "xsec_down",
+                                            "muR_05_muF_05", "muR_05_muF_10", "muR_10_muF_05", "muR_10_muF_20", "muR_20_muF_10", "muR_20_muF_20",
+                                            "PDF_90901", "PDF_90902", "PDF_90903", "PDF_90904", "PDF_90905", "PDF_90906", "PDF_90907", "PDF_90908",
+                                            "PDF_90909", "PDF_90910", "PDF_90911", "PDF_90912", "PDF_90913", "PDF_90914", "PDF_90915", "PDF_90916",
+                                            "PDF_90917", "PDF_90918", "PDF_90919", "PDF_90920", "PDF_90921", "PDF_90922", "PDF_90923", "PDF_90924",
+                                            "PDF_90925", "PDF_90926", "PDF_90927", "PDF_90928", "PDF_90929", "PDF_90930"};
+
+
+   vector<string> pdf_uncertainties = { "PDF_90901", "PDF_90902", "PDF_90903", "PDF_90904", "PDF_90905", "PDF_90906", "PDF_90907", "PDF_90908",
+					"PDF_90909", "PDF_90910", "PDF_90911", "PDF_90912", "PDF_90913", "PDF_90914", "PDF_90915", "PDF_90916",
+					"PDF_90917", "PDF_90918", "PDF_90919", "PDF_90920", "PDF_90921", "PDF_90922", "PDF_90923", "PDF_90924",
+					"PDF_90925", "PDF_90926", "PDF_90927", "PDF_90928", "PDF_90929", "PDF_90930"};
+
+
+   c.Divide(1,2);
+   c.cd(1)->SetTopMargin(0.59);
+   c.cd(1)->SetBottomMargin(0.01);
+
+
+   TH1D* h  = new TH1D(title, "", template_uncertainties.size()+2, 0, template_uncertainties.size()+2); //johannes this should be the number of unc + 1 for the total error
+   h->SetLineWidth(0);
+   
+   
+   for ( const string &source: template_uncertainties ) {
+     double error = 0;
+     //if (std::find(template_uncertainties.begin(), template_uncertainties.end(), source) != template_uncertainties.end()) {
+       //else if (source.find("herwig")!= std::string::npos || source.find("hdamp")!= std::string::npos){                                                                                                                      
+     error = fit.DeltaSysY.find(source)->second(0);
+       //}
+     h->Fill(source.c_str(), error);
+     sum_error += pow(error,2);
+     
+   }
+
+   double pdf_error_sq = 0;
+   for ( const string &source: pdf_uncertainties ) {
+     pdf_error_sq += pow(fit.DeltaSysY.find(source)->second(0),2);
+   }
+   h->Fill("PDF", sqrt(pdf_error_sq));
+
+
+   if ( template_uncertainties.size() > 30 ) {
+     h->GetXaxis()->SetLabelSize(5);
+     h->GetXaxis()->SetTitleSize(5);
+     h->GetXaxis()->SetLabelOffset(.01);
+     h->GetYaxis()->SetLabelSize(5);
+     h->GetYaxis()->SetTitleSize(5);
+     h->GetYaxis()->SetTitleOffset(1.5);
+     
+   }
+   else {
+     h->GetYaxis()->SetTitleOffset(1.2);
+   }
+   h->GetYaxis()->SetRangeUser(-max_error, max_error);
+   h->SetBinContent(h->GetNbinsX(), std::sqrt(sum_error));
+   
+   int nbins = template_uncertainties.size()+3; // was 2
+   double xval[nbins], yval[nbins], xerr[nbins], yerr[nbins];
+   for (int i = 0; i < nbins; i++) {
+     xval[i] = h->GetBinCenter(i+1);
+     yval[i] = 0;
+     if (i % 2 == 0) {
+       xerr[i] = 0.0;
+       yerr[i] = 0.0;
+     }
+     else {
+       yerr[i] = max_error - 0.01*max_error;
+       xerr[i] = 0.5;
+     }
+   }
+   TGraphErrors *band = new TGraphErrors(nbins, xval, yval, xerr, yerr);
+   band->SetFillColor(18);
+   //h->SetBarOffset(0.05);                                                                                                                                                                                                    
+   //h->SetBarWidth(0.45);                                                                                                                                                                                                     
+   h->SetFillColor(kRed);
+   //h->SetLineColor(kRed);                                                                                                                                                                                                    
+   h->GetXaxis()->SetBinLabel(h->GetNbinsX(), "Total unc.");
+   h->GetXaxis()->SetTickLength(0);
+   //h->GetXaxis()->LabelsOption("v");                                                                                                                                                                                         
+   h->GetXaxis()->SetLabelOffset(999);
+   for ( int i = 1; i <= h->GetYaxis()->GetNlabels(); i++ ) h->GetYaxis()->ChangeLabel(i,270, -1, 22);
+   if ( nbins > 30 ) h->GetYaxis()->SetLabelOffset(.005);
+   h->GetYaxis()->SetTitle("#Delta m_{t} [GeV]");
+   h->GetYaxis()->RotateTitle();
+   TH1D* h_sym = (TH1D*)h->Clone("h_sym");
+   h_sym->Scale(-1);
+   h_sym->SetFillColor(kBlue);
+   
+   
+   h->Draw("hist text");
+   band->Draw("same 2");
+   h->Draw("hist same");
+   h_sym->Draw("hist same");
+   
+   for (int i = 1; i < nbins; i++) {
+     TText *text = new TText();
+     text->SetTextAlign(32);
+     text->SetTextAngle(270);
+     
+     TText *label = new TText();
+     label->SetTextAlign(32);
+     label->SetTextAngle(270);
+     
+     if ( nbins > 32 ) {
+       text->SetTextSize(5);
+       text->SetText(h->GetBinCenter(i), -max_error+0.08, Form("%.2f", h->GetBinContent(i)));
+       label->SetTextSize(5);
+       label->SetText(h->GetBinCenter(i), max_error+0.05*max_error, h->GetXaxis()->GetBinLabel(i));//johannes this defines the x label offset                                                                                  
+     }
+     
+     else {
+       text->SetText(h->GetBinCenter(i), -max_error+0.1*max_error, Form("%.2f", h->GetBinContent(i)));
+       label->SetText(h->GetBinCenter(i), max_error+0.02*max_error, h->GetXaxis()->GetBinLabel(i));
+     }
+     if ( fabs(h->GetBinContent(i)) >= 0.005 ) text->Draw("same");
+     label->Draw("same");
+   }
+   
+   c.cd(1)->Update();
+   c.cd(1)->RedrawAxis();
+   c.Print(ps_name);
+   c.Clear();
+   h->Delete();
+   h_sym->Delete();
+   cout<<"COmpleted plot template uncertainties"<<endl;
+   return std::sqrt(sum_error);
+
+}
+
+
+//! Plotting for dilepton analysis, not used in the fit
 void LTF_ROOTTools::makeErrorPlotDilepton(TCanvas& c1, const char* ps_name, const LTF::LiTeFit& fit) {
 
   c1.Clear();
@@ -1029,7 +1165,8 @@ void LTF_ROOTTools::makeErrorPlotSingle(TCanvas& c1, const char* ps_name, const 
 
   vector<string> other_uncertainties = {"LUMINOSITY",
 					"pseudoDataStat",
-					"Normalization",
+					//"ttbar_normalization",
+					//"tW_normalization",
 					"STAT_MC",
 					"STAT_DATA"};
 
@@ -1037,9 +1174,9 @@ void LTF_ROOTTools::makeErrorPlotSingle(TCanvas& c1, const char* ps_name, const 
                                            "PDF_90922", "PDF_90921", "PDF_90920", "PDF_90919", "PDF_90918", "PDF_90917", "PDF_90916", "PDF_90915",
                                            "PDF_90914", "PDF_90913", "PDF_90912", "PDF_90911", "PDF_90910", "PDF_90909", "PDF_90908", "PDF_90907",
                                            "PDF_90906", "PDF_90905", "PDF_90904", "PDF_90903", "PDF_90902", "PDF_90901",
-					   "muR_05_muF_05",
-					   "muR_05_muF_10", "muR_10_muF_05", "muR_10_muF_20", "muR_20_muF_10", "muR_20_muF_20",
-					   "PS", "aS_up", "aS_down", "isr_aS_up", "isr_aS_down", "fsr_scale_up", "fsr_scale_down", "herwig", "hdamp",
+					   "muR_05_muF_05", "muR_05_muF_10", "muR_10_muF_05", "muR_10_muF_20", "muR_20_muF_10", "muR_20_muF_20",
+					   "xsec_up", "xsec_down",
+					   "aS_up", "aS_down", "isr_aS_up", "isr_aS_down", "fsr_scale_up", "fsr_scale_down", "herwig", "hdamp",
 					   "pthard", "recoilToTop", "A14Var1Up", "A14Var1Down", "CR1", "CR2", "bquark_frag", "lineshape", "DS", "NNLO_tt"
   };
   
@@ -1065,7 +1202,10 @@ void LTF_ROOTTools::makeErrorPlotSingle(TCanvas& c1, const char* ps_name, const 
   error_summary.insert({"Stat.+Lumi",       makeErrorPlot(c1, ps_name, "statistical uncertainties", fit, other_uncertainties)});
   error_summary.insert({"Template",         makeErrorPlot(c1, ps_name, "template uncertainties", fit, template_uncertainties)});
 
+  error_summary.insert({"Modeling",         makeErrorPlotTemplate(c1, ps_name, "modeling uncertainties", fit)});
+
   makeErrorPlot(c1, ps_name, "all uncertainties", fit, all_uncertainties);
+
   {
     TH1D* h  = new TH1D("Full error breakdown", "", error_summary.size()+1, 0, error_summary.size()+1);
     double sum_error_sq = 0;
@@ -1168,7 +1308,7 @@ void LTF_ROOTTools::plotLiTeFit(LTF::LiTeFit& fit, const vector<double>& bins,
    data->SetMarkerSize(1.4);
    data->SetLineColor(kBlack);
    //   vector<Color_t> colors = {kCyan-9, kGray+1, kYellow-6, kOrange+7, kOrange-7, kViolet+1, kGray, kRed+1, kOrange-3, kBlue+7};
-   vector<Color_t> colors = {kGray+1, kOrange+7, kViolet+1, kOrange-3, kBlue+7};
+   vector<Color_t> colors = {kGray+1, kOrange+7, kViolet+1, kOrange-3, kBlue+7, kGray, kRed+1, kCyan-9};
    for ( int iref = 0 ; iref<reference_values.size() ; iref++ ) {
       pad1->cd();
       templates[iref]->SetLineWidth(2);

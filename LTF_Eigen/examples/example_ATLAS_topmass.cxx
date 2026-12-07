@@ -104,18 +104,17 @@ int example_ATLAS_topmass() {
 //  if (fitMultipleObservables("plots/fit_rbj.ps",      {"rbj"},              {"r_bj"}     , 0, 0, 0, 0, 0) > 0) return 1; // 7 bins
 //  if (fitMultipleObservables("plots/fit_rbq.ps",      {"rbq"},              {"r_bq"}     , 0, 0, 0, 0, 0) > 0) return 1; // 7 bins
 
-  if (fitMultipleObservables("plots_data/fit_dataratio_ywhad.ps",            {"rapiditywhad"},     {"y_whad"}   , 0, 0, 0, 0, 0) > 0) return 1; // 24 bins
-  //if (fitMultipleObservables("plots_data/fit_dataratio_mbl_1_11.ps",         {"mbl_selected"},     {"m_bl"}     , 6, 0, 0, 0, 0) > 0) return 1;
-  //if (fitMultipleObservables("plots_data/fit_dataratio_mbw_1_8.ps",          {"mbwhad_selected"},  {"m_bw"}     , 0, 3, 0, 0, 0) > 0) return 1;
-  //if (fitMultipleObservables("plots_data/fit_dataratio_mwbbl_1_8.ps",        {"mwhadbbl"},         {"m_wbbl"}   , 0, 0, 0, 2, 0) > 0) return 1;
-  //if (fitMultipleObservables("plots_data/fit_dataratio_mbl_mbw.ps",          {"mbl_selected", "mbwhad_selected"}, {"m_bl", "m_bw"}, 6, 3, 0, 2, 0) > 0) return 1;
-  //if (fitMultipleObservables("plots_data/fit_dataratio_mbl_mbw_yw.ps",       {"mbl_selected", "mbwhad_selected", "rapiditywhad"}, {"m_bl", "m_bw", "y_whad"}, 6, 3, 0, 2, 0) > 0) return 1;
-  if (fitMultipleObservables("plots_data/fit_dataratio_mbl_mbw_mwbbl_yw.ps", {"mbl_selected", "mbwhad_selected", "mwhadbbl", "rapiditywhad"}, {"m_bl", "m_bw", "m_wbbl", "y_whad"}, 6, 3, 0, 2, 0) > 0) return 1;
-
-//  if (fitMultipleObservables("plots/fit_ptl1_asimov.ps",               {"ptl1"}, {"pT_lep1"}, 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_mbl_mbw_ptl_asimov.ps",        {"mbl_selected", "mbwhad_selected", "ptl1"},{"m_bl", "m_bw", "pT_lep1"}, 6, 3, 0, 2, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_mbl_mbw_yw_ptl_asimov.ps",     {"mbl_selected", "mbwhad_selected", "ptl1", "rapiditywhad"},{"m_bl", "m_bw", "pT_lep1", "y_whad"}, 6, 3, 0, 2, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_mbl_mbw_yw_mwbbl_ptl_asimov.ps",  {"mbl_selected", "mbwhad_selected", "ptl1", "mwhadbbl", "rapiditywhad"},{"m_bl", "m_bw", "pT_lep1", "m_wbbl", "y_whad"}, 6, 3, 0, 2, 0) > 0) return 1;
+  if (fitMultipleObservables("plots/fit_mbl_1_11.ps",         {"mbl_selected"},     {"m_bl"}     , 6, 0, 0, 0, 0) > 0) return 1;
+  if (fitMultipleObservables("plots/fit_mbl_mbw.ps",          {"mbl_selected", "mbwhad_selected"}, {"m_bl", "m_bw"}, 6, 3, 0, 2, 0) > 0) return 1;
+  if (fitMultipleObservables("plots/fit_mbl_mbw_mwbbl_yw.ps", {"mbl_selected", "mbwhad_selected", "mwhadbbl", "rapiditywhad"}, {"m_bl", "m_bw", "m_wbbl", "y_whad"}, 6, 3, 0, 2, 0) > 0) return 1;
+  
+  //if (fitMultipleObservables("plots_data/fit_tt_NNLO_scaled_ywhad.ps",            {"rapiditywhad"},     {"y_whad"}   , 0, 0, 0, 0, 0) > 0) return 1; // 24 bins
+  //if (fitMultipleObservables("plots_data/fit_tt_NNLO_scaled_mbl_1_11.ps",         {"mbl_selected"},     {"m_bl"}     , 6, 0, 0, 0, 0) > 0) return 1;
+  //if (fitMultipleObservables("plots_data/fit_tt_NNLO_scaled_mbw_1_8.ps",          {"mbwhad_selected"},  {"m_bw"}     , 0, 3, 0, 0, 0) > 0) return 1;
+  //if (fitMultipleObservables("plots_data/fit_tt_NNLO_scaled_mwbbl_1_8.ps",        {"mwhadbbl"},         {"m_wbbl"}   , 0, 0, 0, 2, 0) > 0) return 1;
+  //if (fitMultipleObservables("plots_data/fit_tt_NNLO_scaled_mbl_mbw.ps",          {"mbl_selected", "mbwhad_selected"}, {"m_bl", "m_bw"}, 6, 3, 0, 2, 0) > 0) return 1;
+  //if (fitMultipleObservables("plots_data/fit_tt_NNLO_scaled_mbl_mbw_yw.ps",       {"mbl_selected", "mbwhad_selected", "rapiditywhad"}, {"m_bl", "m_bw", "y_whad"}, 6, 3, 0, 2, 0) > 0) return 1;
+  //if (fitMultipleObservables("plots_data/fit_tt_NNLO_scaled_mbl_mbw_mwbbl_yw.ps", {"mbl_selected", "mbwhad_selected", "mwhadbbl", "rapiditywhad"}, {"m_bl", "m_bw", "m_wbbl", "y_whad"}, 6, 3, 0, 2, 0) > 0) return 1;
 
   
 //  for ( int i = 4; i < 8; i ++) {
@@ -203,12 +202,12 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
 #endif
    TH1::SetDefaultSumw2(true);
 
-   //std::map<double, std::unique_ptr<TH1D>> templates;
    map<double,TH1D*> templates;
-   bool doPseudo = false;
+   bool doPseudo = true;
    bool divideByBinWidth = false;
    bool doJesStressTest = false;
-
+   double kFactor = 1; // Define additional k-factor when comparing templates to data
+   
    const int     iRebin       = 1;
    const int     iRebinData   = 1;
 
@@ -371,29 +370,42 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
    if ( doPseudo ) {
      for ( auto& tmp: fit_vars_short ) {
        bin_offset -= rmbins_low_fit_vars_short[tmp];
-       //TFile* f = TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_172_75.root");
-       TFile* f = TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_nominal_with_weights.root");
+       TFile* f = TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_172_5.scaled.root");
+       //TFile* f = TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_nominal_with_weights.root");
        TH1D* h = f->Get<TH1D>(tmp);
        h->SetDirectory(nullptr);
        delete f;
 
-       //TFile* f_templ_unc = TFile::Open(template_uncertainty_file); // johannes directly modify the input data
-       //TH1D* h_templ_unc = f_templ_unc->Get<TH1D>(Form("%s_templ_unc_aS_down",tmp.Data()));
        int extrabin = 0;
        if ( tmp == "m_bw" ) extrabin =1;
-       for ( int i = 1 + rmbins_low_fit_vars_short[tmp]; i <= h->GetNbinsX() - rmbins_up_fit_vars_short[tmp] - extrabin; i++ ) {
-	 if ( divideByBinWidth ) {
-	   combined_data->SetBinContent(i+bin_offset, h->GetBinContent(i));
-           combined_data->SetBinError(i+bin_offset, h->GetBinError(i));
-	 }
-	 else {
+       bool doSysShift = false;
+       if ( doSysShift ) {
+	 TFile* f_templ_unc = TFile::Open(template_uncertainty_file);
+	 string name = "muR_20_muF_20"; //"muR_05_muF_05", "muR_05_muF_10", "muR_10_muF_05", "muR_10_muF_20", "muR_20_muF_10", "muR_20_muF_20",
+	 TH1D* h_templ_unc = f_templ_unc->Get<TH1D>(Form("%s_templ_unc_%s",tmp.Data(), name.c_str()));
+	 for ( int i = 1 + rmbins_low_fit_vars_short[tmp]; i <= h->GetNbinsX() - rmbins_up_fit_vars_short[tmp] - extrabin; i++ ) {
 	   double bin_width = h->GetXaxis()->GetBinWidth(i);
-	   combined_data->SetBinContent(i+bin_offset, h->GetBinContent(i)*bin_width);
-	   //combined_data->SetBinContent(i+bin_offset, (h->GetBinContent(i)+h_templ_unc->GetBinContent(i))*bin_width);
+	   combined_data->SetBinContent(i+bin_offset, (h->GetBinContent(i)+h_templ_unc->GetBinContent(i))*bin_width);
 	   combined_data->SetBinError(i+bin_offset, h->GetBinError(i)*bin_width);
 	 }
+         bin_offset += h->GetNbinsX() - rmbins_up_fit_vars_short[tmp] - extrabin;
+	 f_templ_unc->Close();
+	 delete f_templ_unc;
        }
-       bin_offset += h->GetNbinsX() - rmbins_up_fit_vars_short[tmp] - extrabin;
+       else {
+	 for ( int i = 1 + rmbins_low_fit_vars_short[tmp]; i <= h->GetNbinsX() - rmbins_up_fit_vars_short[tmp] - extrabin; i++ ) {
+	   if ( divideByBinWidth ) {
+	     combined_data->SetBinContent(i+bin_offset, h->GetBinContent(i));
+	     combined_data->SetBinError(i+bin_offset, h->GetBinError(i));
+	   }
+	   else {
+	     double bin_width = h->GetXaxis()->GetBinWidth(i);
+	     combined_data->SetBinContent(i+bin_offset, h->GetBinContent(i)*bin_width);
+	     combined_data->SetBinError(i+bin_offset, h->GetBinError(i)*bin_width);
+	   }
+	 }
+	 bin_offset += h->GetNbinsX() - rmbins_up_fit_vars_short[tmp] - extrabin;
+       }
      }
    }
    else {
@@ -424,44 +436,55 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
    {
      TH1D* combined_template_169    = new TH1D("combined_template_169",    "combined_template_169",    bins_number, 0, bins_number);
      TH1D* combined_template_171    = new TH1D("combined_template_171",    "combined_template_171",    bins_number, 0, bins_number);
+     TH1D* combined_template_172    = new TH1D("combined_template_172",    "combined_template_172",    bins_number, 0, bins_number);
      TH1D* combined_template_172_25 = new TH1D("combined_template_172_25", "combined_template_172_25", bins_number, 0, bins_number);
      TH1D* combined_template_172_75 = new TH1D("combined_template_172_75", "combined_template_172_75", bins_number, 0, bins_number);
+     TH1D* combined_template_173    = new TH1D("combined_template_173",    "combined_template_173",    bins_number, 0, bins_number);
      TH1D* combined_template_174    = new TH1D("combined_template_174",    "combined_template_174",    bins_number, 0, bins_number);
      TH1D* combined_template_176    = new TH1D("combined_template_176",    "combined_template_176",    bins_number, 0, bins_number);
      int bin_offset = 0;
      for ( auto& tmp: fit_vars_short ) {
 
-       TFile* f_169 =   TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_169.root");
+       TFile* f_169 =   TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_169.scaled.root");
        TH1D* h_tmp_169 = f_169->Get<TH1D>(tmp);
        h_tmp_169->SetDirectory(nullptr);
        delete f_169;
        
-       TFile* f_171 =	TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_171.root");
+       TFile* f_171 =	TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_171.scaled.root");
        TH1D* h_tmp_171 = f_171->Get<TH1D>(tmp);
        h_tmp_171->SetDirectory(nullptr);
        delete f_171;
 
-       TFile* f_172_25 = TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_172_25.root");
+       TFile* f_172 = TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_172.scaled.root");
+       TH1D* h_tmp_172 = f_172->Get<TH1D>(tmp);
+       h_tmp_172->SetDirectory(nullptr);
+       delete f_172;
+
+       TFile* f_172_25 = TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_172_25.scaled.root");
        TH1D* h_tmp_172_25 = f_172_25->Get<TH1D>(tmp);
        h_tmp_172_25->SetDirectory(nullptr);
        delete f_172_25;
 
-       TFile* f_172_75 = TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_172_75.root");
+       TFile* f_172_75 = TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_172_75.scaled.root");
        TH1D* h_tmp_172_75 = f_172_75->Get<TH1D>(tmp);
        h_tmp_172_75->SetDirectory(nullptr);
        delete f_172_75;
        
-       TFile* f_174 =   TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_174.root");
+       TFile* f_173 =   TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_173.scaled.root");
+       TH1D* h_tmp_173 = f_173->Get<TH1D>(tmp);
+       h_tmp_173->SetDirectory(nullptr);
+       delete f_173;
+
+       TFile* f_174 =   TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_174.scaled.root");
        TH1D* h_tmp_174 = f_174->Get<TH1D>(tmp);
        h_tmp_174->SetDirectory(nullptr);
        delete f_174;
               
-       TFile* f_176 =   TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_176.root");
+       TFile* f_176 =   TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/template_176.scaled.root");
        TH1D* h_tmp_176 = f_176->Get<TH1D>(tmp);
        h_tmp_176->SetDirectory(nullptr);
        delete f_176;
 
-       double kFactor = 904.0/802.0; // Define k-factor when comparing templates to data
        bin_offset -= rmbins_low_fit_vars_short[tmp];
        int extrabin = 0;
        if ( tmp == "m_bw" ) extrabin = 1;
@@ -469,15 +492,19 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
 	 if ( divideByBinWidth ) {
 	   combined_template_169->SetBinContent(   i+bin_offset, h_tmp_169->GetBinContent(i)   * kFactor);
            combined_template_171->SetBinContent(   i+bin_offset, h_tmp_171->GetBinContent(i)   * kFactor);
+           combined_template_172->SetBinContent(   i+bin_offset, h_tmp_172->GetBinContent(i)   * kFactor);
            combined_template_172_25->SetBinContent(i+bin_offset, h_tmp_172_25->GetBinContent(i)* kFactor);
            combined_template_172_75->SetBinContent(i+bin_offset, h_tmp_172_75->GetBinContent(i)* kFactor);
+           combined_template_173->SetBinContent(   i+bin_offset, h_tmp_173->GetBinContent(i)   * kFactor);
            combined_template_174->SetBinContent(   i+bin_offset, h_tmp_174->GetBinContent(i)   * kFactor);
            combined_template_176->SetBinContent(   i+bin_offset, h_tmp_176->GetBinContent(i)   * kFactor);
-
+	 
            combined_template_169->SetBinError(    i+bin_offset, h_tmp_169->GetBinError(i)    * kFactor);
            combined_template_171->SetBinError(    i+bin_offset, h_tmp_171->GetBinError(i)    * kFactor);
+           combined_template_172->SetBinError(    i+bin_offset, h_tmp_172->GetBinError(i)    * kFactor);
            combined_template_172_25->SetBinError( i+bin_offset, h_tmp_172_25->GetBinError(i) * kFactor);
            combined_template_172_75->SetBinError( i+bin_offset, h_tmp_172_75->GetBinError(i) * kFactor);
+           combined_template_173->SetBinError(    i+bin_offset, h_tmp_173->GetBinError(i)    * kFactor);
            combined_template_174->SetBinError(    i+bin_offset, h_tmp_174->GetBinError(i)    * kFactor);
            combined_template_176->SetBinError(    i+bin_offset, h_tmp_176->GetBinError(i)    * kFactor);
 	 }
@@ -485,15 +512,19 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
 	   double bin_width_x = h_tmp_169->GetXaxis()->GetBinWidth(i);
 	   combined_template_169->SetBinContent(   i+bin_offset, h_tmp_169->GetBinContent(i)   * kFactor*bin_width_x);
 	   combined_template_171->SetBinContent(   i+bin_offset, h_tmp_171->GetBinContent(i)   * kFactor*bin_width_x);
+           combined_template_172->SetBinContent(   i+bin_offset, h_tmp_172->GetBinContent(i)   * kFactor*bin_width_x);
 	   combined_template_172_25->SetBinContent(i+bin_offset, h_tmp_172_25->GetBinContent(i)* kFactor*bin_width_x);
 	   combined_template_172_75->SetBinContent(i+bin_offset, h_tmp_172_75->GetBinContent(i)* kFactor*bin_width_x);
+           combined_template_173->SetBinContent(   i+bin_offset, h_tmp_173->GetBinContent(i)   * kFactor*bin_width_x);
 	   combined_template_174->SetBinContent(   i+bin_offset, h_tmp_174->GetBinContent(i)   * kFactor*bin_width_x);
 	   combined_template_176->SetBinContent(   i+bin_offset, h_tmp_176->GetBinContent(i)   * kFactor*bin_width_x);
 	   
 	   combined_template_169->SetBinError(    i+bin_offset, h_tmp_169->GetBinError(i)    * kFactor * bin_width_x);
-	   combined_template_171->SetBinError(    i+bin_offset, h_tmp_171->GetBinError(i)    * kFactor * bin_width_x);
+           combined_template_171->SetBinError(    i+bin_offset, h_tmp_171->GetBinError(i)    * kFactor * bin_width_x);
+	   combined_template_172->SetBinError(    i+bin_offset, h_tmp_172->GetBinError(i)    * kFactor * bin_width_x);
 	   combined_template_172_25->SetBinError( i+bin_offset, h_tmp_172_25->GetBinError(i) * kFactor * bin_width_x);
 	   combined_template_172_75->SetBinError( i+bin_offset, h_tmp_172_75->GetBinError(i) * kFactor * bin_width_x);
+           combined_template_173->SetBinError(    i+bin_offset, h_tmp_173->GetBinError(i)    * kFactor * bin_width_x);
 	   combined_template_174->SetBinError(    i+bin_offset, h_tmp_174->GetBinError(i)    * kFactor * bin_width_x);
 	   combined_template_176->SetBinError(    i+bin_offset, h_tmp_176->GetBinError(i)    * kFactor * bin_width_x);
 	 }
@@ -502,8 +533,10 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
      }
      templates[169]    = combined_template_169;
      templates[171]    = combined_template_171;
+     templates[172]    = combined_template_172;
      templates[172.25] = combined_template_172_25;
      templates[172.75] = combined_template_172_75;
+     templates[173]    = combined_template_173;
      templates[174]    = combined_template_174;
      templates[176]    = combined_template_176;
    }
@@ -579,9 +612,9 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
 
    // --- Add template errors
    {
-     vector<double> template_values = {169, 171, 172.25, 172.75, 174, 176};
-     vector<string> template_uncertainties = {"PS", "aS_up", "aS_down", "isr_aS_up", "isr_aS_down", "fsr_scale_up", "fsr_scale_down", "herwig", "hdamp",
-					      "pthard", "recoilToTop", "A14Var1Up", "A14Var1Down", "CR1", "CR2", "bquark_frag", "lineshape", "DS", "NNLO_tt",
+     vector<double> template_values = {169, 171, 172, 172.25, 172.75, 173, 174, 176};
+     vector<string> template_uncertainties = {"aS_up", "aS_down", "isr_aS_up", "isr_aS_down", "fsr_scale_up", "fsr_scale_down", "herwig", "hdamp",
+					      "pthard", "recoilToTop", "A14Var1Up", "A14Var1Down", "CR1", "CR2", "bquark_frag", "lineshape", "DS", "NNLO_tt", "xsec_up", "xsec_down",
 					      "muR_05_muF_05", "muR_05_muF_10", "muR_10_muF_05", "muR_10_muF_20", "muR_20_muF_10", "muR_20_muF_20",
 					      "PDF_90901", "PDF_90902", "PDF_90903", "PDF_90904", "PDF_90905", "PDF_90906", "PDF_90907", "PDF_90908",
 					      "PDF_90909", "PDF_90910", "PDF_90911", "PDF_90912", "PDF_90913", "PDF_90914", "PDF_90915", "PDF_90916",
@@ -600,7 +633,7 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
 	 if ( tmp == "m_bw" ) extrabin = 1;
          for ( int i = 1 + rmbins_low_fit_vars_short[tmp]; i <= h->GetNbinsX() - rmbins_up_fit_vars_short[tmp] - extrabin; i++ ) {
 	   if ( h->GetXaxis()->GetBinUpEdge(i) == 1000 ) continue;
-           uncertainty.push_back(h->GetBinContent(i) * h->GetBinWidth(i));
+           uncertainty.push_back(h->GetBinContent(i) * h->GetBinWidth(i) * kFactor);
          }
        }
        for (auto topmass: template_values) { // same error will be passed for each template
@@ -694,9 +727,6 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
 	 cerr<<"Could not find statistical uncertainty for variable " << fit_vars[v1] <<endl; exit(1);
        }
        
-       //TH1D* h_err_v1 = file->Get<TH1D>("unfolding_error_"+fit_vars[v1]+"_direct_envelope_STAT_DATA__1up");
-       //TH1D* h_data_var1 = file->Get<TH1D>("unfolding_"+fit_vars[v1]+"_NOSYS");
-
        for ( int v2 = v1+1; v2 < fit_vars_short.size(); v2++ ) {
 	 file->cd();
 	 TH1D* h_err_v2 = file->Get<TH1D>("unfolding_error_"+fit_vars[v2]+"_direct_envelope_STAT_DATA__1up"); // get relative error
@@ -807,13 +837,11 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
    }
    
    TH1D* total_error = new TH1D("total_error", "total_error", bins_number, 0, bins_number);
-   //johannes begin
    // Systematical uncertainties
    for ( auto& uncertainty: uncertainties ) {
      vector<double> combined_error, combined_error_up, combined_error_down;
 
      for ( auto& fit_variable: fit_vars ) {
-       //cout<<"Adding systematical uncertaintiy "<<uncertainty<<endl;
        TFile* file = TFile::Open(datafile);
        if (!file || file->IsOpen() == kFALSE) {
 	 std::cerr << "Error: Couldn't open the file "<<datafile<< std::endl;
@@ -841,7 +869,6 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
 	 combined_error_up.push_back(err_up);
          combined_error_down.push_back(err_down);
 	 total_error->SetBinContent(i, std::sqrt(std::pow(total_error->GetBinContent(i),2)+std::pow(err_up,2))); // Use up variation
-	 //total_error->SetBinContent(i, std::sqrt(std::pow(total_error->GetBinContent(i),2)+std::pow(hist_down->GetBinContent(i),2))); // Use down variation
        }
        delete file;
      }
@@ -856,7 +883,7 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
      combined_error_up.clear();
      combined_error_down.clear();
    }
-//johannes end   
+
    // Stat uncertainties
    for ( auto& uncertainty: statistical_uncertainties ) { // Only stat. unc. is MC stat. 
      vector<double> combined_error;
@@ -888,36 +915,88 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
      combined_error.clear();
    }
 
-   // Unconstrained uncertainty to account for normalization
-   {
-     vector<double> combined_error;
-     for ( auto& fit_variable: fit_vars ) {
-       TFile* file = TFile::Open(datafile);
-       if (!file || file->IsOpen() == kFALSE) {
-         std::cerr << "Error: Couldn't open the file "<<datafile<< std::endl;
-         return 1;
-       }
-       // Get some random histo to get the correct binning
-       TH1D* hist_up = file->Get<TH1D>("unfolding_error_"+fit_variable+"_direct_envelope_STAT_MC__1up");
-       if ( !hist_up ) {
-         file->Close();
-         file =TFile::Open(datafile_alt);
-         hist_up = file->Get<TH1D>("unfolding_error_"+fit_variable+"_direct_envelope_STAT_MC__1up");
-       }
-       if ( !hist_up ) {
-         cerr<<"Could not find histogram for systematic uncertainty Normalization" << endl; exit(1);
-       }
- 
-       for (int i=1 + rmbins_low_fit_vars[fit_variable]; i< hist_up->GetNbinsX() - rmbins_up_fit_vars[fit_variable]; i++) {
-         combined_error.push_back(0.001); // 0.1% of normalization error
-         //total_error->SetBinContent(i, std::sqrt(std::pow(total_error->GetBinContent(i),2)+std::pow(hist_up->GetBinContent(i),2)));
-       }
-       delete file;
-     }
-     double corr = 1.0;
-     if ( combined_error.size() > 0 ) ltf.AddErrorRelative("Normalization", combined_error, corr, LTF::Uncertainty::Unconstrained);
-     combined_error.clear();
-   }
+//   // Unconstrained uncertainty to account for normalization
+//   {
+//     vector<double> combined_error;
+//     for ( auto& fit_variable: fit_vars ) {
+//       TFile* file = TFile::Open(datafile);
+//       if (!file || file->IsOpen() == kFALSE) {
+//         std::cerr << "Error: Couldn't open the file "<<datafile<< std::endl;
+//         return 1;
+//       }
+//       // Get some random histo to get the correct binning
+//       TH1D* hist_up = file->Get<TH1D>("unfolding_error_"+fit_variable+"_direct_envelope_STAT_MC__1up");
+//       if ( !hist_up ) {
+//         file->Close();
+//         file =TFile::Open(datafile_alt);
+//         hist_up = file->Get<TH1D>("unfolding_error_"+fit_variable+"_direct_envelope_STAT_MC__1up");
+//       }
+//       if ( !hist_up ) {
+//         cerr<<"Could not find histogram for systematic uncertainty Normalization" << endl; exit(1);
+//       }
+// 
+//       for (int i=1 + rmbins_low_fit_vars[fit_variable]; i< hist_up->GetNbinsX() - rmbins_up_fit_vars[fit_variable]; i++) {
+//         combined_error.push_back(0.01); // 1% of normalization error
+//         //total_error->SetBinContent(i, std::sqrt(std::pow(total_error->GetBinContent(i),2)+std::pow(hist_up->GetBinContent(i),2)));
+//       }
+//       delete file;
+//     }
+//     double corr = 1.0;
+//     if ( combined_error.size() > 0 ) ltf.AddErrorRelative("Normalization", combined_error, corr, LTF::Uncertainty::Unconstrained);
+//     combined_error.clear();
+//   }
+
+   // Unconstrained uncertainty to account for tt and tW normalization separately
+   //{
+   //  vector<double> combined_error;
+   //  for ( auto& fit_variable: fit_vars_short ) {
+   //    TFile* file = TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/ttbar.Nominal.root");
+   //    if (!file || file->IsOpen() == kFALSE) {
+   //      std::cerr << "Error: Couldn't open the nominal tt file files/ttbar.Nominal.root"<< std::endl;
+   //      return 1;
+   //    }
+   //    TH1D* hist = file->Get<TH1D>(fit_variable);
+   //    if ( !hist ) {
+   //      file->Close();
+   //      cerr<<"Could not find histogram "<<fit_variable<<" in ttbar.Nominal.root" << endl; exit(1);
+   //    }
+   //    int extrabin = 0;
+   //    if ( fit_variable == "m_bw" ) extrabin = 1;
+   //    for (int i=1 + rmbins_low_fit_vars_short[fit_variable]; i<= hist->GetNbinsX() - rmbins_up_fit_vars_short[fit_variable] - extrabin; i++) {
+   //      combined_error.push_back(hist->GetBinContent(i));
+   //    }
+   //    delete file;
+   //  }
+   //  double corr = 1.0;
+   //  if ( combined_error.size() > 0 ) ltf.AddError("ttbar_normalization", combined_error, corr, LTF::Uncertainty::Unconstrained);
+   //  combined_error.clear();
+   //}
+   //
+   //for ( const auto& process : {"ttbar", "tW"} ) {
+   //  vector<double> combined_error;
+   //  for ( auto& fit_variable: fit_vars_short ) {
+   //    TFile* file = TFile::Open(("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/" + string(process) + ".Nominal.root").c_str());
+   //    if (!file || file->IsOpen() == kFALSE) {
+   //	 std::cerr << "Error: Couldn't open the file files/" << process << ".Nominal.root" << std::endl;
+   //	 return 1;
+   //    }
+   //    TH1D* hist = file->Get<TH1D>(fit_variable);
+   //    if ( !hist ) {
+   //	 file->Close();
+   //	 cerr << "Could not find histogram " << fit_variable << " in " << process << ".Nominal.root" << endl; exit(1);
+   //    }
+   //    int extrabin = 0;
+   //    if ( fit_variable == "m_bw" ) extrabin = 1;
+   //    for (int i=1 + rmbins_low_fit_vars_short[fit_variable]; i<= hist->GetNbinsX() - rmbins_up_fit_vars_short[fit_variable] - extrabin; i++) {
+   //	 combined_error.push_back(0.1*hist->GetBinContent(i));
+   //    }
+   //    delete file;
+   //  }
+   //  double corr = 1.0;
+   //  if ( combined_error.size() > 0 ) ltf.AddError(string(process) + "_normalization", combined_error, corr, LTF::Uncertainty::Unconstrained);
+   //  combined_error.clear();
+   //}
+
    
    // External uncertainties
    for ( auto& uncertainty: external_uncertainties ) {

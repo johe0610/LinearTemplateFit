@@ -9,3 +9,7 @@ log.*.txt
 files/
 build/
 matrices/
+plots/
+plots_data/
+plots_scale_study/
+files_old/

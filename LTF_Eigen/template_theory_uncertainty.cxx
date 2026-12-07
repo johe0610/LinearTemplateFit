@@ -29,46 +29,9 @@ void template_theory_uncertainty() {
     "y_whad"
   };
   
-  TFile *f_default = TFile::Open("files/template_nominal_with_weights.root");
+  TFile *f_default = TFile::Open("files/template_172_5.scaled.root", "READ");
   TFile *fout = TFile::Open("files/template_theory_uncertainty.root", "RECREATE");
 
-    // For later: Add a plotting function that compares the nominal sample, including all uncertainties to the templates
-    
-    // Compare nominal PS to template PS
-    {
-      TFile *f_templ_25 = TFile::Open("files/template_172_25.root");
-      TFile *f_templ_75 = TFile::Open("files/template_172_75.root");
-      
-      for (auto var: variables) {
-	TH1 *h = (TH1*)f_default->Get(var.c_str());
-	TH1* h_clone = (TH1*)h->Clone(var.c_str());
-	TH1 *h_templ_25 = (TH1*)f_templ_25->Get(var.c_str());
-	TH1 *h_templ_75 = (TH1*)f_templ_75->Get(var.c_str());
-	
-	if (!h || !h_templ_75 || !h_templ_25) continue;
-	
-        TH1 *h_diff_templ = (TH1*)h_templ_75->Clone(Form("%s_templ_unc_PS", var.c_str()));
-	h_diff_templ->Add(h_templ_25);
-	h_diff_templ->Scale(0.5); // Build average from template with m = 172.25 and m = 175.75
-        h_diff_templ->Add(h, -1.0);  // h1 - h2
-        //h_diff_templ->Divide(h);     // (h1 - h2) / h2
-	fout->cd();
-	//cout<<"Absolute error"<<endl;
-	//h_diff_templ->Print("All");
-	//cout<<"Cross section"<<endl;
-	//h_clone->Print("All");
-	//cout<<"Relative error"<<endl;
-	//for ( int i = 1; i<=h_clone->GetNbinsX(); i++){
-	//  cout<<h_diff_templ->GetBinContent(i) / h_clone->GetBinContent(i)<<endl;
-	//}
-	h_clone->Write();
-	h_diff_templ->Write();
-      }
-      f_templ_25->Close();
-      f_templ_75->Close();
-    }
-
-    // Renormalization and factorization scale variation, 7-point scale variation
     {
       for (auto var: variables) {
 	vector<string> scale_vars = {"muR_05_muF_05", "muR_05_muF_10", "muR_10_muF_05", "muR_10_muF_20", "muR_20_muF_10", "muR_20_muF_20"};
@@ -293,22 +256,33 @@ void template_theory_uncertainty() {
 	f_CR0->Close();
         delete f_CR0;
 
-	//cout<<"Checking sign of CR variation for obs "<<var<<endl;
-	//for( int i = 1; i<=h_CR2->GetNbinsX(); i++) {
-	//  if ( h_CR1->GetBinContent(i) * h_CR2->GetBinContent(i) < 0 ) {
-	//    cout<<"Obs "<<var<<" bin "<<i<<" CR1 "<<h_CR1->GetBinContent(i)/h->GetBinContent(i)<<" CR2 "<<h_CR2->GetBinContent(i)/h->GetBinContent(i)<<endl;
-	//  }
-	//}
-	//cout<<endl;
-	
 	TFile *f_NNLO = TFile::Open("files/template_uncertainty_nnlo_reweighting.root");
-        TH1* h_NNLO = (TH1*)f_DS->Get(var.c_str())->Clone(Form("%s_templ_unc_NNLO_tt", var.c_str()));
+        TH1* h_NNLO = (TH1*)f_NNLO->Get(var.c_str())->Clone(Form("%s_templ_unc_NNLO_tt", var.c_str()));
         h_NNLO->Add(h, -1.0);
         fout->cd();
         h_NNLO->Write();
         f_NNLO->Close();
         delete f_NNLO;
 
+	TFile* f_tW    = TFile::Open("files/tW.172_5.root");
+	TFile* f_ttbar = TFile::Open("files/ttbar.172_5.scaled.root");
+	TH1* h_ttbar_up   = (TH1*)f_ttbar->Get(var.c_str())->Clone(Form("%s_templ_unc_xsec_up", var.c_str()));
+	TH1* h_ttbar_down = (TH1*)f_ttbar->Get(var.c_str())->Clone(Form("%s_templ_unc_xsec_down", var.c_str()));
+	TH1* h_tW_up      = (TH1*)f_tW->Get(var.c_str())->Clone("tmp_yW_xsec_up");
+        TH1* h_tW_down    = (TH1*)f_tW->Get(var.c_str())->Clone("tmp_yW_xsec_down");
+	h_ttbar_up->Scale(41/832);
+	h_ttbar_down->Scale(-52/832);
+	h_tW_up->Scale(2.8/79.5);
+	h_tW_down->Scale(-2.3/79.5);
+	h_ttbar_up->Add(h_tW_down);
+	h_ttbar_down->Add(h_tW_up);
+	fout->cd();
+	h_ttbar_up->Write();
+	h_ttbar_down->Write();
+	f_tW->Close();
+	delete f_tW;
+	f_ttbar->Close();
+	delete f_ttbar;
       }
     }
     

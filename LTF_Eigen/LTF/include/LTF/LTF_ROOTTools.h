@@ -89,6 +89,9 @@ static
 double makeErrorPlot(TCanvas&, const char*, const char*, const LTF::LiTeFit&, const vector<string>&);
 
 static
+double makeErrorPlotTemplate(TCanvas&, const char*, const char*, const LTF::LiTeFit&);
+  
+static
 void makeErrorPlotDilepton(TCanvas&, const char*, const LTF::LiTeFit&);
   
 static
