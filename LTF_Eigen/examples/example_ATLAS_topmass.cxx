@@ -79,34 +79,35 @@ int example_ATLAS_topmass() {
 //  if (fitMultipleObservables("plots/fit_all.ps", {"mbl_selected", "mbwhad_selected", "dRbl_selected", "dRbwhad_selected", "ptl1", "ptwhad", "rbq", "rbj"}, {"m_bl", "m_bw", "dr_bl", "dr_bw", "pT_lep1", "pT_whad", "r_bq", "r_bj"}, 0, 0) > 0) return 1;
 //  
 //
-//  if (fitMultipleObservables("plots/fit_drbl.ps",     {"dRbl_selected"},    {"dr_bl"}    , 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_drbw.ps",     {"dRbwhad_selected"}, {"dr_bw"}    , 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_etal1.ps",    {"etal1"},            {"eta_lep1"} , 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_mtlep.ps",    {"mtlep"},            {"mT_lep1"}  , 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_mbl.ps",      {"mbl_selected"},     {"m_bl"}     , 0, 0, 0, 0, 0) > 0) return 1; // 17 bins
-//  if (fitMultipleObservables("plots/fit_mbw.ps",      {"mbwhad_selected"},  {"m_bw"}     , 0, 0, 0, 0, 0) > 0) return 1; // 11 bins
-//  if (fitMultipleObservables("plots/fit_minimax.ps",  {"minimax_whadbbl"},  {"m_minimax"}, 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_mwbbl.ps",    {"mwhadbbl"},         {"m_wbbl"}   , 0, 0, 0, 0, 0) > 0) return 1; // 10 bins
-//  if (fitMultipleObservables("plots/fit_mblmin.ps",   {"mblmin"},           {"mblmin"}   , 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_mtblmin.ps",  {"mtblmin"},          {"mtblmin"}  , 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_ptwbbl.ps",   {"ptwhadbbl"},        {"pT_Wbbl"}  , 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_ptwbblnu.ps", {"ptwhadbblnu"},      {"pT_Wbblnu"}, 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_ptb1.ps",     {"ptb1"},             {"pT_bjet1"} , 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_ptb2.ps",     {"ptb2"},             {"pT_bjet2"} , 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_ptbl.ps",     {"ptbl_selected"},    {"pT_bl"}    , 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_ptblnu.ps",   {"ptblnu_selected"},  {"pT_blnu"}  , 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_ptbw.ps",     {"ptbwhad_selected"}, {"pT_bw"}    , 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_ptl1.ps",     {"ptl1"},             {"pT_lep1"}  , 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_ptmet.ps",    {"met"},              {"pT_met"}   , 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_ptowj1.ps",   {"ptOWj1"},           {"pT_owj1"}  , 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_ptowj2.ps",   {"ptOWj2"},           {"pT_owj2"}  , 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_ptwhad.ps",   {"ptwhad"},           {"pT_whad"}  , 0, 0, 0, 0, 0) > 0) return 1;
-//  if (fitMultipleObservables("plots/fit_rbj.ps",      {"rbj"},              {"r_bj"}     , 0, 0, 0, 0, 0) > 0) return 1; // 7 bins
-//  if (fitMultipleObservables("plots/fit_rbq.ps",      {"rbq"},              {"r_bq"}     , 0, 0, 0, 0, 0) > 0) return 1; // 7 bins
-
-  if (fitMultipleObservables("plots/fit_inverted_mbl_1_11.ps",         {"mbl_selected"},     {"m_bl"}     , 6, 0, 0, 0, 0) > 0) return 1;
-  if (fitMultipleObservables("plots/fit_inverted_mbl_mbw.ps",          {"mbl_selected", "mbwhad_selected"}, {"m_bl", "m_bw"}, 6, 3, 0, 2, 0) > 0) return 1;
-  if (fitMultipleObservables("plots/fit_inverted_mbl_mbw_mwbbl_yw.ps", {"mbl_selected", "mbwhad_selected", "mwhadbbl", "rapiditywhad"}, {"m_bl", "m_bw", "m_wbbl", "y_whad"}, 6, 3, 0, 2, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_drbl.ps",     {"dRbl_selected"},    {"dr_bl"}    , 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_drbw.ps",     {"dRbwhad_selected"}, {"dr_bw"}    , 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_etal1.ps",    {"etal1"},            {"eta_lep1"} , 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_mtlep.ps",    {"mtlep"},            {"mT_lep1"}  , 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_mbl.ps",      {"mbl_selected"},     {"m_bl"}     , 0, 0, 0, 0, 0) > 0) return 1; // 17 bins
+//  if (fitMultipleObservables("plots/fit_stat_only_mbw.ps",      {"mbwhad_selected"},  {"m_bw"}     , 0, 0, 0, 0, 0) > 0) return 1; // 11 bins
+//  if (fitMultipleObservables("plots/fit_stat_only_minimax.ps",  {"minimax_whadbbl"},  {"m_minimax"}, 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_mwbbl.ps",    {"mwhadbbl"},         {"m_wbbl"}   , 0, 0, 0, 0, 0) > 0) return 1; // 10 bins
+//  if (fitMultipleObservables("plots/fit_stat_only_mblmin.ps",   {"mblmin"},           {"mblmin"}   , 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_mtblmin.ps",  {"mtblmin"},          {"mtblmin"}  , 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_ptwbbl.ps",   {"ptwhadbbl"},        {"pT_Wbbl"}  , 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_ptwbblnu.ps", {"ptwhadbblnu"},      {"pT_Wbblnu"}, 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_ptb1.ps",     {"ptb1"},             {"pT_bjet1"} , 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_ptb2.ps",     {"ptb2"},             {"pT_bjet2"} , 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_ptbl.ps",     {"ptbl_selected"},    {"pT_bl"}    , 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_ptblnu.ps",   {"ptblnu_selected"},  {"pT_blnu"}  , 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_ptbw.ps",     {"ptbwhad_selected"}, {"pT_bw"}    , 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_ptl1.ps",     {"ptl1"},             {"pT_lep1"}  , 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_ptmet.ps",    {"met"},              {"pT_met"}   , 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_ptowj1.ps",   {"ptOWj1"},           {"pT_owj1"}  , 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_ptowj2.ps",   {"ptOWj2"},           {"pT_owj2"}  , 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_ptwhad.ps",   {"ptwhad"},           {"pT_whad"}  , 0, 0, 0, 0, 0) > 0) return 1;
+//  if (fitMultipleObservables("plots/fit_stat_only_rbj.ps",      {"rbj"},              {"r_bj"}     , 0, 0, 0, 0, 0) > 0) return 1; // 7 bins
+//  if (fitMultipleObservables("plots/fit_stat_only_rbq.ps",      {"rbq"},              {"r_bq"}     , 0, 0, 0, 0, 0) > 0) return 1; // 7 bins
+//  if (fitMultipleObservables("plots/fit_stat_only_ywhad.ps",    {"rapiditywhad"},     {"y_whad"}   , 0, 0, 0, 0, 0) > 0) return 1;
+  
+  //if (fitMultipleObservables("plots/fit_inverted_mbl_1_11.ps",         {"mbl_selected"},     {"m_bl"}     , 0, 0, 0, 0, 0) > 0) return 1;
+  //if (fitMultipleObservables("plots/fit_inverted_mbl_mbw.ps",          {"mbl_selected", "mbwhad_selected"}, {"m_bl", "m_bw"}, 6, 3, 0, 2, 0) > 0) return 1;
+  //if (fitMultipleObservables("plots/fit_inverted_mbl_mbw_mwbbl_yw.ps", {"mbl_selected", "mbwhad_selected", "mwhadbbl", "rapiditywhad"}, {"m_bl", "m_bw", "m_wbbl", "y_whad"}, 6, 3, 0, 2, 0) > 0) return 1;
   
   //if (fitMultipleObservables("plots_data/fit_tt_NNLO_scaled_ywhad.ps",            {"rapiditywhad"},     {"y_whad"}   , 0, 0, 0, 0, 0) > 0) return 1; // 24 bins
   //if (fitMultipleObservables("plots_data/fit_tt_NNLO_scaled_mbl_1_11.ps",         {"mbl_selected"},     {"m_bl"}     , 6, 0, 0, 0, 0) > 0) return 1;
@@ -116,60 +117,67 @@ int example_ATLAS_topmass() {
   //if (fitMultipleObservables("plots_data/fit_tt_NNLO_scaled_mbl_mbw_yw.ps",       {"mbl_selected", "mbwhad_selected", "rapiditywhad"}, {"m_bl", "m_bw", "y_whad"}, 6, 3, 0, 2, 0) > 0) return 1;
   //if (fitMultipleObservables("plots_data/fit_tt_NNLO_scaled_mbl_mbw_mwbbl_yw.ps", {"mbl_selected", "mbwhad_selected", "mwhadbbl", "rapiditywhad"}, {"m_bl", "m_bw", "m_wbbl", "y_whad"}, 6, 3, 0, 2, 0) > 0) return 1;
 
-  
-//  for ( int i = 4; i < 8; i ++) {
-//    for ( int j = 2; j < 6; j++) {
-//      for ( int k = 0; k < 4; k++) {
-//	for ( int l = 0; l < 2; l++) {
-//	  TString name_mbl_mbw_mwbbl_ywhad = Form("plots/fit_mbl_%d_mbw_%d_mwbbl_%d_ywhad_%d_.ps", 17-i, 11-j, 10-k, 24-2*l);
-//	  cout<<"Should create histo named "<<name_mbl_mbw_mwbbl_ywhad<<endl;
-//	  if (fitMultipleObservables(name_mbl_mbw_mwbbl_ywhad, {"mbl_selected", "mbwhad_selected", "mwhadbbl", "rapiditywhad"},
-//				     {"m_bl", "m_bw", "m_wbbl", "y_whad"}, i, j, k, l) > 0) return 1;
-	
-//	//TString name_mbl_mbw = Form("plots/fit_mbl_%d_mbw_%d.ps", i, j);
-//	//cout<<"Should create histo named "<<name_mbl_mbw<<endl;
-//	//if (fitMultipleObservables(name_mbl_mbw, {"mbl_selected", "mbwhad_selected"},
-//	//			   {"m_bl", "m_bw"}, i, j, 0, 0) > 0) return 1;
-//	//TString name_mbl_mbw_drbl = Form("plots/fit_mbl_%d_mbw_%d_drbl_%d.ps", i, j, l);
-//	//cout<<"Should create histo named "<<name_mbl_mbw_drbl<<endl;
-//	//if (fitMultipleObservables(name_mbl_mbw_drbl, {"mbl_selected", "mbwhad_selected", "dRbl_selected"},
-//	//			   {"m_bl", "m_bw", "dr_bl"}, i, j, l, 0) > 0) return 1;
-//	//TString name_mbl_mbw_drbw = Form("plots/fit_mbl_%d_mbw_%d_drbw_%d.ps", i, j, l);
+  //for ( int i = 0; i<5; i++) {
+  //for ( int i = 13; i>= 0; i--) {
+  //  TString name_mbl = Form("plots/fit_mbl_0_%d.ps", i);                                                                                                                                                      
+  //  if (fitMultipleObservables(name_mbl, {"mbl_selected"}, {"m_bl"}, i, 0, 0, 0, 0) > 0) return 1;
+  //}
+  //for ( int i = 10; i>= 0; i--) {
+  //  TString name_mbw = Form("plots/fit_mbw_0_%d.ps", i);
+  //  if (fitMultipleObservables(name_mbw, {"mbwhad_selected"}, {"m_bw"}, 0, i, 0, 0, 0) > 0) return 1;
+  //}
+  //for ( int i = 10; i >= 0; i --) {
+  //  TString name_yw = Form("plots/fit_y_0_%d.ps", i);
+  //  if (fitMultipleObservables(name_yw, {"rapiditywhad"},     {"y_whad"}, 0, 0, i, 0, 0) > 0) return 1;
+  //}
+  //for ( int i = 9; i>= 0; i--) {
+  //  TString name_mwbbl = Form("plots/fit_mwbbl_0_%d.ps", i);
+  //  if (fitMultipleObservables(name_mwbbl, {"mwhadbbl"},     {"m_wbbl"}, 0, 0, 0, i, 0) > 0) return 1;
+  //}
+  // mbl = , mbw = 5
+
+  //Histo named plots/fit_mbl_12_mbw_4_mwbbl_7_ywhad_24_.ps
+
+  for ( int i = 4; i < 7; i ++) {
+    for ( int j = 5; j < 9; j++) {
+      for ( int k = 2; k < 5; k++) {
+	for ( int l = 0; l < 3; l++) {
+	    
+	  TString name_mbl_mbw_mwbbl_ywhad = Form("plots/fit_mbl_%d_mbw_%d_mwbbl_%d_ywhad_%d_.ps", 17-i, 11-j, 10-k, 24-2*l);
+	  //TString name_mbl_mbw_mwbbl_ywhad = "plots/fit_mbl_8_mbw_6_mwbbl_4_ywhad_24_.ps";
+	  cout<<"Histo named "<<name_mbl_mbw_mwbbl_ywhad<<endl;
+	  if (fitMultipleObservables(name_mbl_mbw_mwbbl_ywhad, {"mbl_selected", "mbwhad_selected", "mwhadbbl", "rapiditywhad"},
+	  			   {"m_bl", "m_bw", "m_wbbl", "y_whad"}, i, j, l, k, 0) > 0) return 1;
+	  //TString name_mbl_mbw_drbl_ywhad = Form("plots/fit_mbl_%d_mbw_%d_drbl_%d_ywhad_%d_.ps", 17-i, 11-j, 20-k, 24-2*l);
+	  //cout<<"Histo named "<<name_mbl_mbw_drbl_ywhad<<endl;
+	  //if (fitMultipleObservables(name_mbl_mbw_drbl_ywhad, {"mbl_selected", "mbwhad_selected", "dRbl_selected"},
+	  //			     {"m_bl", "m_bw", "dr_bl"}, i, j, l, 0, k) > 0) return 1;
+
+	}
+      }
+    }
+  }
+//  	TString name_mbl_mbw_drbl = Form("plots/fit_mbl_%d_mbw_%d_drbl_%d.ps", i, j, k);
+//  	cout<<"Should create histo named "<<name_mbl_mbw_drbl<<endl;
+//  	if (fitMultipleObservables(name_mbl_mbw_drbl, {"mbl_selected", "mbwhad_selected", "dRbl_selected"},
+//  				   {"m_bl", "m_bw", "dr_bl"}, i, j, 0, 0, k) > 0) return 1;
+//  	//TString name_mbl_mbw_drbw = Form("plots/fit_mbl_%d_mbw_%d_drbw_%d.ps", i, j, k);
 //        //cout<<"Should create histo named "<<name_mbl_mbw_drbw<<endl;
-//	//if (fitMultipleObservables(name_mbl_mbw_drbw, {"mbl_selected", "mbwhad_selected", "dRbwhad_selected"},
-//        //                           {"m_bl", "m_bw", "dr_bw"}, i, j, 0, l) > 0) return 1;
-//      
-//	
-//	//TString name_mbl_mbw_ptwhad = Form("plots/fit_mbl_%d_mbw_%d_ptwhad_%d_.ps", i, j, l);
+//  	//if (fitMultipleObservables(name_mbl_mbw_drbw, {"mbl_selected", "mbwhad_selected", "dRbwhad_selected"},
+//        //                           {"m_bl", "m_bw", "dr_bw"}, i, j, 0, 0, k) > 0) return 1;
+//  	//TString name_mbl_mbw_ptwhad = Form("plots/fit_mbl_%d_mbw_%d_ptwhad_%d_.ps", i, j, k);
 //        //cout<<"Should create histo named "<<name_mbl_mbw_ptwhad<<endl;
-//	//if (fitMultipleObservables(name_mbl_mbw_ptwhad, {"mbl_selected", "mbwhad_selected", "ptwhad"},
-//        //                           {"m_bl", "m_bw", "pT_whad"}, i, j, 0, l) > 0) return 1;
-//	TString name_mbl_mbw_mwbbl = Form("plots/fit_mbl_%d_mbw_%d_mwbbl_%d.ps", 17-i, 11-j, 10-l);
-//        cout<<"Should create histo named "<<name_mbl_mbw_mwbbl<<endl;
-//	if (fitMultipleObservables(name_mbl_mbw_mwbbl, {"mbl_selected", "mbwhad_selected", "mwhadbbl"},
-//                                   {"m_bl", "m_bw", "m_wbbl"}, i, j, 0, l) > 0) return 1;
-//	//TString name_mbl_mbw_etal = Form("plots/fit_mbl_%d_mbw_%d_etal_%d.ps", i, j, l);
-//        //cout<<"Should create histo named "<<name_mbl_mbw_etal<<endl;
-//	//if (fitMultipleObservables(name_mbl_mbw_etal, {"mbl_selected", "mbwhad_selected", "etal1"},
-//        //                           {"m_bl", "m_bw", "eta_lep1"}, i, j, 0, l) > 0) return 1;
-//
-//	TString name_mbl_mbw_rbq = Form("plots/fit_mbl_%d_mbw_%d_rbq_%d_.ps", 17-i, 11-j, 7-l);
-//        cout<<"Should create histo named "<<name_mbl_mbw_rbq<<endl;
-//	if (fitMultipleObservables(name_mbl_mbw_rbq, {"mbl_selected", "mbwhad_selected", "rbq"},
-//				   {"m_bl", "m_bw", "r_bq"}, i, j, 0, l) > 0) return 1;
-//        TString name_mbl_mbw_rbj = Form("plots/fit_mbl_%d_mbw_%d_rbj_%d_.ps", 17-i, 11-j, 7-l);
-//        cout<<"Should create histo named "<<name_mbl_mbw_rbj<<endl;
-//	if (fitMultipleObservables(name_mbl_mbw_rbj, {"mbl_selected", "mbwhad_selected", "rbj"},
-//				   {"m_bl", "m_bw", "r_bj"}, i, j, 0, l) > 0) return 1;
-//        TString name_mbl_mbw_ywhad = Form("plots/fit_mbl_%d_mbw_%d_ywhad_%d_.ps", 17-i, 11-j, 24-2*l);
+//  	//if (fitMultipleObservables(name_mbl_mbw_ptwhad, {"mbl_selected", "mbwhad_selected", "ptwhad"},
+//        //                           {"m_bl", "m_bw", "pT_whad"}, i, j, 0, 0, k) > 0) return 1;
+//  	//TString name_mbl_mbw_mwbbl = Form("plots/fit_mbl_%d_mbw_%d_mwbbl_%d.ps", 17-i, 11-j, 10-l);
+//        //cout<<"Should create histo named "<<name_mbl_mbw_mwbbl<<endl;
+//  	//if (fitMultipleObservables(name_mbl_mbw_mwbbl, {"mbl_selected", "mbwhad_selected", "mwhadbbl"},
+//        //                           {"m_bl", "m_bw", "m_wbbl"}, i, j, 0, l) > 0) return 1;
+//        TString name_mbl_mbw_ywhad = Form("plots/fit_mbl_%d_mbw_%d_ywhad_%d_.ps", i, j, k);
 //        cout<<"Should create histo named "<<name_mbl_mbw_ywhad<<endl;
-//	if (fitMultipleObservables(name_mbl_mbw_ywhad, {"mbl_selected", "mbwhad_selected", "rapiditywhad"},
-//				   {"m_bl", "m_bw", "y_whad"}, i, j, 0, l) > 0) return 1;
-//
-//				   
-//				   //if (fitMultipleObservables("plots/fit_mbl.ps", {"mbl_selected", "mbwhad_selected"},
-//	//{"m_bl", "m_bw"}, i, j) > 0) return 1;
-//	}
+//  	if (fitMultipleObservables(name_mbl_mbw_ywhad, {"mbl_selected", "mbwhad_selected", "rapiditywhad"},
+//  				   {"m_bl", "m_bw", "y_whad"}, i, j, k, 0, 0) > 0) return 1;
+//  
 //      }
 //    }
 //  }
@@ -531,14 +539,14 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
        }
        bin_offset += h_tmp_169->GetNbinsX() - rmbins_up_fit_vars_short[tmp] - extrabin;
      }
-     templates[169]    = combined_template_169;
+     //templates[169]    = combined_template_169;
      templates[171]    = combined_template_171;
      templates[172]    = combined_template_172;
      templates[172.25] = combined_template_172_25;
      templates[172.75] = combined_template_172_75;
      templates[173]    = combined_template_173;
      templates[174]    = combined_template_174;
-     templates[176]    = combined_template_176;
+     //templates[176]    = combined_template_176;
    }
 
    for ( auto [MM,hist] : templates ) {
@@ -593,8 +601,6 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
    vector<string> external_uncertainties = {"FULL_SYS_SUM", "FULL_SYS_SUM_DETECTOR", "FULL_SYS_SUM_THEORY",
 					    "TOTAL_SYSONLY", "TOTAL", "TOTAL_NO_DR_DS", "FULL_SYS_TOYS"};
 
-   vector<string> template_uncertainties_full = {"templ_unc_PS"};
-   
    // ------------------------------------------------ //
    // ---  Do linear template fit
    // ------------------------------------------------ //
@@ -612,9 +618,14 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
 
    // --- Add template errors
    {
-     vector<double> template_values = {169, 171, 172, 172.25, 172.75, 173, 174, 176};
-     vector<string> template_uncertainties = {"aS_up", "aS_down", "isr_aS_up", "isr_aS_down", "fsr_scale_up", "fsr_scale_down", "herwig", "hdamp",
-					      "pthard", "recoilToTop", "A14Var1Up", "A14Var1Down", "CR1", "CR2", "bquark_frag", "lineshape", "DS", "NNLO_tt", "xsec_up", "xsec_down",
+     vector<double> template_values = {//169,
+       171, 172, 172.25, 172.75, 173, 174}; //, 176};
+
+     vector<string> template_uncertainties = {"isr_aS_up", "fsr_scale_up",  "xsec_up", //"scale_up",
+					      "isr_aS_down", "fsr_scale_down", "xsec_down", //"scale_down",
+					      "herwig", "hdamp",
+					      "pthard", "recoilToTop", "A14Var1Up", "A14Var1Down", "CR1", "CR2", "bquark_frag", "lineshape", "DS", "NNLO_tt",
+					      //"aS_up", "aS_down",
 					      "muR_05_muF_05", "muR_05_muF_10", "muR_10_muF_05", "muR_10_muF_20", "muR_20_muF_10", "muR_20_muF_20",
 					      "PDF_90901", "PDF_90902", "PDF_90903", "PDF_90904", "PDF_90905", "PDF_90906", "PDF_90907", "PDF_90908",
 					      "PDF_90909", "PDF_90910", "PDF_90911", "PDF_90912", "PDF_90913", "PDF_90914", "PDF_90915", "PDF_90916",
@@ -652,6 +663,7 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
    // Covariance defined as rho_ij*sigma_i*sigma_j
    // sigma is the absolute error
 
+   // Johannes:
    // In order to plot the correlation matrix in an interactive root session, just do
    // auto htext = (TH2D*)_file0->Get("combined_corr")
    // gStyle->SetPaintTextFormat("4.2f");
@@ -680,6 +692,7 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
      
       TH1D* h_err  = file->Get<TH1D>("unfolding_error_"+fit_var+"_direct_envelope_STAT_DATA__1up");
       TH1D* h_data = file->Get<TH1D>("unfolding_"+fit_var+"_NOSYS");
+      
       bin_offset -= rmbins_low_fit_vars[fit_var];
       for ( int i = 1 + rmbins_low_fit_vars[fit_var]; i < cov_stat_dat->GetNbinsX() - rmbins_up_fit_vars[fit_var]; i++ ) {
 	double bin_width_x = h_err->GetXaxis()->GetBinWidth(i);
@@ -806,8 +819,6 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
                combined_correlation->SetBinContent(j+bin_offset_y, i+bin_offset_x, 0);
 	     }
 	   }
-	   //f_cov->Close(); //johannes
-	   //delete f_cov;
 	 }
        }
        delete file;
@@ -823,7 +834,6 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
      combined_correlation->Write();
      delete outfile;
    }
-
    vector<vector<double > > vecCov2 = TH2D_to_vecvec(combined_covariance);
    ltf.AddError("STAT_DATA", vecCov2, LTF::Uncertainty::Constrained);
 
@@ -946,57 +956,6 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
 //     combined_error.clear();
 //   }
 
-   // Unconstrained uncertainty to account for tt and tW normalization separately
-   //{
-   //  vector<double> combined_error;
-   //  for ( auto& fit_variable: fit_vars_short ) {
-   //    TFile* file = TFile::Open("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/ttbar.Nominal.root");
-   //    if (!file || file->IsOpen() == kFALSE) {
-   //      std::cerr << "Error: Couldn't open the nominal tt file files/ttbar.Nominal.root"<< std::endl;
-   //      return 1;
-   //    }
-   //    TH1D* hist = file->Get<TH1D>(fit_variable);
-   //    if ( !hist ) {
-   //      file->Close();
-   //      cerr<<"Could not find histogram "<<fit_variable<<" in ttbar.Nominal.root" << endl; exit(1);
-   //    }
-   //    int extrabin = 0;
-   //    if ( fit_variable == "m_bw" ) extrabin = 1;
-   //    for (int i=1 + rmbins_low_fit_vars_short[fit_variable]; i<= hist->GetNbinsX() - rmbins_up_fit_vars_short[fit_variable] - extrabin; i++) {
-   //      combined_error.push_back(hist->GetBinContent(i));
-   //    }
-   //    delete file;
-   //  }
-   //  double corr = 1.0;
-   //  if ( combined_error.size() > 0 ) ltf.AddError("ttbar_normalization", combined_error, corr, LTF::Uncertainty::Unconstrained);
-   //  combined_error.clear();
-   //}
-   //
-   //for ( const auto& process : {"ttbar", "tW"} ) {
-   //  vector<double> combined_error;
-   //  for ( auto& fit_variable: fit_vars_short ) {
-   //    TFile* file = TFile::Open(("/home/iwsatlas1/jhessler/LTF/LinearTemplateFit/LTF_Eigen/files/" + string(process) + ".Nominal.root").c_str());
-   //    if (!file || file->IsOpen() == kFALSE) {
-   //	 std::cerr << "Error: Couldn't open the file files/" << process << ".Nominal.root" << std::endl;
-   //	 return 1;
-   //    }
-   //    TH1D* hist = file->Get<TH1D>(fit_variable);
-   //    if ( !hist ) {
-   //	 file->Close();
-   //	 cerr << "Could not find histogram " << fit_variable << " in " << process << ".Nominal.root" << endl; exit(1);
-   //    }
-   //    int extrabin = 0;
-   //    if ( fit_variable == "m_bw" ) extrabin = 1;
-   //    for (int i=1 + rmbins_low_fit_vars_short[fit_variable]; i<= hist->GetNbinsX() - rmbins_up_fit_vars_short[fit_variable] - extrabin; i++) {
-   //	 combined_error.push_back(0.1*hist->GetBinContent(i));
-   //    }
-   //    delete file;
-   //  }
-   //  double corr = 1.0;
-   //  if ( combined_error.size() > 0 ) ltf.AddError(string(process) + "_normalization", combined_error, corr, LTF::Uncertainty::Unconstrained);
-   //  combined_error.clear();
-   //}
-
    
    // External uncertainties
    for ( auto& uncertainty: external_uncertainties ) {
@@ -1046,7 +1005,7 @@ int fitMultipleObservables(const char* ps_name, const vector<TString> fit_vars, 
    bins.push_back(combined_data->GetXaxis()->GetBinUpEdge(combined_data->GetNbinsX()));
    string label = "";
    for (TString tmp: fit_vars_short) label += tmp+"\t"; 
-   LTF_ROOTTools::plotLiTeFit(fit, bins, ps_name, "d#sigma/dx [pb]", label,"m_{t} [GeV]");
+   //LTF_ROOTTools::plotLiTeFit(fit, bins, ps_name, "d#sigma/dx [pb]", label,"m_{t} [GeV]");
 
    combined_data->Clear();
    for (auto& [key, hist] : templates) {
@@ -1069,7 +1028,7 @@ void PrintAsciiTable(const map<double,TH1D*>& templates, TH1D* data){
    for ( int i=1; i<=data->GetNbinsX() ;i++ ) {
       printf(" %11.6f %11.6f",data->GetBinContent(i),data->GetBinError(i));
    for ( auto [mean,hist] : templates ) 
-     printf(" %11.6f %11.6f",hist->GetBinContent(i),hist->GetBinError(i));// johannes this was 11.4
+     printf(" %11.6f %11.6f",hist->GetBinContent(i),hist->GetBinError(i));
       cout<<endl;
    }
    cout<<endl;

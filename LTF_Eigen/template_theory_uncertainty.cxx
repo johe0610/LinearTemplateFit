@@ -34,37 +34,32 @@ void template_theory_uncertainty() {
 
     {
       for (auto var: variables) {
+	
 	vector<string> scale_vars = {"muR_05_muF_05", "muR_05_muF_10", "muR_10_muF_05", "muR_10_muF_20", "muR_20_muF_10", "muR_20_muF_20"};
 	TH1 *h = (TH1*)f_default->Get(var.c_str());
 	if (!h) continue;
-	//TH1 *h_scale_up = (TH1*)h->Clone(Form("%s_templ_unc_scale_up", var.c_str()));
-        //TH1 *h_scale_down = (TH1*)h->Clone(Form("%s_templ_unc_scale_down", var.c_str()));
+	TH1 *h_scale_up = (TH1*)h->Clone(Form("%s_templ_unc_scale_up", var.c_str()));
+        TH1 *h_scale_down = (TH1*)h->Clone(Form("%s_templ_unc_scale_down", var.c_str()));
 	for (auto scale: scale_vars) {
+	  f_default->cd();
 	  TH1 *h_scale = (TH1*)f_default->Get(Form("%s[_%s_]", var.c_str(), scale.c_str()))->Clone(Form("%s_templ_unc_%s", var.c_str(), scale.c_str()));
 	  if (!h_scale) continue;
+	  for ( int i = 1; i <= h->GetNbinsX(); i++ ) {
+	    h_scale_up->SetBinContent(i, std::max(h_scale->GetBinContent(i), h_scale_up->GetBinContent(i)));
+	    h_scale_down->SetBinContent(i,std::min(h_scale->GetBinContent(i), h_scale_down->GetBinContent(i)));
+	  }
 	  h_scale->Add(h, -1.0);
-	  //h_scale->Divide(h);
 	  fout->cd();
-	  h_scale->Write();
-
-//	  
-//	  for ( int i = 1; i <= h->GetNbinsX(); i++ ) {
-//	    h_scale_up->SetBinContent(i, std::max(h_scale->GetBinContent(i), h_scale_up->GetBinContent(i)));
-//	    h_scale_down->SetBinContent(i,std::min(h_scale->GetBinContent(i), h_scale_down->GetBinContent(i)));
-//	    //if ( h_scale->GetBinContent(i) > h_scale_up->GetBinContent(i) ) h_scale_up->SetBinContent(i, h_scale->GetBinContent(i));
-//	    //if ( h_scale->GetBinContent(i) < h_scale_down->GetBinContent(i) ) h_scale_down->SetBinContent(i, h_scale->GetBinContent(i));
-//	  }
-//	}
-//        h_scale_up->Add(h, -1.0);
-//        h_scale_up->Divide(h);
-//	h_scale_down->Add(h, -1.0);
-//        h_scale_down->Divide(h);
-//	fout->cd();
-//        h_scale_up->Write();
-//        h_scale_down->Write();
+          h_scale->Write();
 	}
+        h_scale_up->Add(h, -1.0);
+	h_scale_down->Add(h, -1.0);
+	fout->cd();
+        h_scale_up->Write();
+        h_scale_down->Write();
       }
     }
+
     // alpha_S uncertainty
     {
       for (auto var: variables) {

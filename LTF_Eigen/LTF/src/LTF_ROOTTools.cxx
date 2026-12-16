@@ -29,7 +29,7 @@
 #include <TMatrixDSymEigen.h>
 #include <set>
 #include <TGaxis.h>
-
+#include "Math/PdfFuncMathCore.h"
 using namespace std;
 
 // __________________________________________________________________________________ //
@@ -161,7 +161,7 @@ TH1D* LTF_ROOTTools::MakeHistogram(const Eigen::VectorXd& values, vector<double>
       if ( V.size() ) {
          double e2 = 0;
          for ( auto apair : V ) {
-            e2 += apair.second(i,i);
+	   e2 += apair.second(i,i);
          }
          hist->SetBinError(i+1, sqrt(e2) );
       }
@@ -364,8 +364,9 @@ double LTF_ROOTTools::makeErrorPlot(TCanvas& c, const char* ps_name, const char*
    double sum_error_up = 0;
    double sum_error_down = 0;
    double max_error = 1.05; // 2.5
-   vector<string> template_uncertainties = {"aS_up", "aS_down", "isr_aS_up", "isr_aS_down", "fsr_scale_up", "fsr_scale_down", "herwig", "hdamp",
+   vector<string> template_uncertainties = {"isr_aS_up", "isr_aS_down", "fsr_scale_up", "fsr_scale_down", "herwig", "hdamp",
 					    "pthard", "recoilToTop", "A14Var1Up", "A14Var1Down", "CR1", "CR2", "bquark_frag", "lineshape", "DS", "NNLO_tt", "xsec_up", "xsec_down",
+					    //"scale_up", "scale_down", "aS_up", "aS_down",
 					    "muR_05_muF_05", "muR_05_muF_10", "muR_10_muF_05", "muR_10_muF_20", "muR_20_muF_10", "muR_20_muF_20",
 					    "PDF_90901", "PDF_90902", "PDF_90903", "PDF_90904", "PDF_90905", "PDF_90906", "PDF_90907", "PDF_90908",
 					    "PDF_90909", "PDF_90910", "PDF_90911", "PDF_90912", "PDF_90913", "PDF_90914", "PDF_90915", "PDF_90916",
@@ -425,7 +426,6 @@ double LTF_ROOTTools::makeErrorPlot(TCanvas& c, const char* ps_name, const char*
              error_down	= -1*error;
            }
 	   else if (std::find(template_uncertainties.begin(), template_uncertainties.end(), source) != template_uncertainties.end()) {
-	     //else if (source.find("herwig")!= std::string::npos || source.find("hdamp")!= std::string::npos){
 	     error = fit.DeltaSysY.find(source)->second(i);
 	     error_up = error;
 	     error_down = -1*error;
@@ -717,7 +717,7 @@ double LTF_ROOTTools::makeErrorPlotTemplate(TCanvas& c, const char* ps_name, con
    c.cd(1)->SetBottomMargin(0.01);
 
 
-   TH1D* h  = new TH1D(title, "", 16, 0, 16); // 16: Number of uncertainties plus one for total error
+   TH1D* h  = new TH1D(title, "", 17, 0, 17); // 16: Number of uncertainties plus one for total error
    h->SetLineWidth(0);
    
    {
@@ -805,7 +805,7 @@ double LTF_ROOTTools::makeErrorPlotTemplate(TCanvas& c, const char* ps_name, con
    h->Fill("DR vs. DS", fit.DeltaSysY.find("DS")->second(0));
 
    sum_error_sq += pow(fit.DeltaSysY.find("NNLO_tt")->second(0),2);
-   h->Fill("top #it{p_T} shape", fit.DeltaSysY.find("NNLO_tt")->second(0));
+   h->Fill("top #it{p_{T}} shape", fit.DeltaSysY.find("NNLO_tt")->second(0));
 
    
    h->GetXaxis()->SetLabelSize(9);
@@ -818,7 +818,7 @@ double LTF_ROOTTools::makeErrorPlotTemplate(TCanvas& c, const char* ps_name, con
    h->GetYaxis()->SetRangeUser(-max_error, max_error);
    h->SetBinContent(h->GetNbinsX(), std::sqrt(sum_error_sq));
    
-   int nbins = 17; // was 2 = 1+1
+   int nbins = 18; // was 2 = 1+1
    double xval[nbins], yval[nbins], xerr[nbins], yerr[nbins];
    for (int i = 0; i < nbins; i++) {
      xval[i] = h->GetBinCenter(i+1);
@@ -1248,9 +1248,10 @@ void LTF_ROOTTools::makeErrorPlotSingle(TCanvas& c1, const char* ps_name, const 
                                            "PDF_90922", "PDF_90921", "PDF_90920", "PDF_90919", "PDF_90918", "PDF_90917", "PDF_90916", "PDF_90915",
                                            "PDF_90914", "PDF_90913", "PDF_90912", "PDF_90911", "PDF_90910", "PDF_90909", "PDF_90908", "PDF_90907",
                                            "PDF_90906", "PDF_90905", "PDF_90904", "PDF_90903", "PDF_90902", "PDF_90901",
-					   "muR_05_muF_05", "muR_05_muF_10", "muR_10_muF_05", "muR_10_muF_20", "muR_20_muF_10", "muR_20_muF_20",
+					   //"muR_05_muF_05", "muR_05_muF_10", "muR_10_muF_05", "muR_10_muF_20", "muR_20_muF_10", "muR_20_muF_20", "aS_up", "aS_down", 
+					   "scale_up", "scale_down",
 					   "xsec_up", "xsec_down",
-					   "aS_up", "aS_down", "isr_aS_up", "isr_aS_down", "fsr_scale_up", "fsr_scale_down", "herwig", "hdamp",
+					   "isr_aS_up", "isr_aS_down", "fsr_scale_up", "fsr_scale_down", "herwig", "hdamp",
 					   "pthard", "recoilToTop", "A14Var1Up", "A14Var1Down", "CR1", "CR2", "bquark_frag", "lineshape", "DS", "NNLO_tt"
   };
   
@@ -1377,20 +1378,19 @@ void LTF_ROOTTools::plotLiTeFit(LTF::LiTeFit& fit, const vector<double>& bins,
    // ---------------------------------------------- //
    // main plot
    // ---------------------------------------------- //
-
+   bool ratioToData = true;
    data->SetMarkerStyle(20);
    data->SetMarkerSize(1.4);
    data->SetLineColor(kBlack);
-   //   vector<Color_t> colors = {kCyan-9, kGray+1, kYellow-6, kOrange+7, kOrange-7, kViolet+1, kGray, kRed+1, kOrange-3, kBlue+7};
-   vector<Color_t> colors = {kGray+1, kOrange+7, kViolet+1, kOrange-3, kBlue+7, kGray, kRed+1, kCyan-9};
+   vector<Color_t> colors = {kBlue-7,  kOrange-3,  kRed+1, kGray, kViolet+1, kOrange-7, kOrange+7, kGray+1, kCyan-9};
+   //vector<Color_t> colors = {kCyan-9, kGray+1, kYellow-6, kOrange+7, kOrange-7, kViolet+1, kGray, kRed+1, kOrange-3, kBlue+7};
+   //vector<Color_t> colors = {kRed+2, kViolet+1, kOrange+7, kCyan-9, kGray, kBlue+7, kOrange-3, kBlue+2};
    for ( int iref = 0 ; iref<reference_values.size() ; iref++ ) {
       pad1->cd();
       templates[iref]->SetLineWidth(2);
       if ( iref == 0 ) {
          templates[0]->SetTitle((";Bin number;"+yaxistitle).c_str());
-         //templates[0]->SetTitle((";"+xaxistitle+";"+yaxistitle).c_str());
-         templates[0]->SetLineColor(kRed+1);
-         //if ( templates[0]->GetMaximum()>0 )templates[0]->SetMinimum(0);
+         templates[0]->SetLineColor(colors[iref]);
          if ( !fit.GetLogNormal() ) {
 	   templates[0]->SetMinimum(templates[0]->GetMinimum()*0.5);
 	   templates[0]->SetMaximum(templates[0]->GetMaximum()*100);
@@ -1404,14 +1404,14 @@ void LTF_ROOTTools::plotLiTeFit(LTF::LiTeFit& fit, const vector<double>& bins,
 	 templates[0]->GetYaxis()->SetTickLength(0.02);
          templates[0]->DrawClone("hist E");
       }
-      else if ( iref==reference_values.size()-1) {
-	 //if ( templates[0]->GetMaximum()>0 ) templates[iref]->SetFillColorAlpha(kBlue,0.15);
-         templates[iref]->SetLineColor(kBlue+2);
-         templates[iref]->SetLineWidth(3);
-         templates[iref]->Draw("histsame E");
-      }
+      //else if ( iref==reference_values.size()-1) {
+      //	 //if ( templates[0]->GetMaximum()>0 ) templates[iref]->SetFillColorAlpha(kBlue,0.15);
+      //   templates[iref]->SetLineColor(kBlue+2);
+      //   templates[iref]->SetLineWidth(3);
+      //   templates[iref]->Draw("histsame E");
+      //}
       else {
-	 templates[iref]->SetLineColor(colors[iref-1]);
+	 templates[iref]->SetLineColor(colors[iref]);
          templates[iref]->SetLineWidth(2);
          templates[iref]->Draw("histsame E");
       }
@@ -1419,14 +1419,15 @@ void LTF_ROOTTools::plotLiTeFit(LTF::LiTeFit& fit, const vector<double>& bins,
       TH1D* tmp = (TH1D*)templates[iref]->Clone("tmp");
       for ( int i = 1; i <= data->GetNbinsX(); i++ ) {
 	tmp->SetBinError(i, templates[iref]->GetBinError(i) / templates[iref]->GetBinContent(i) );
-        //tmp->SetBinContent(i, templates[iref]->GetBinContent(i) / TheoFit->GetBinContent(i) );
-	tmp->SetBinContent(i, templates[iref]->GetBinContent(i) / data->GetBinContent(i) ); // data ratio
+        if ( ratioToData ) tmp->SetBinContent(i, templates[iref]->GetBinContent(i) / data->GetBinContent(i) );
+	else tmp->SetBinContent(i, templates[iref]->GetBinContent(i) / TheoFit->GetBinContent(i) );
       }
       if ( iref == 0 ) {
-	tmp->GetYaxis()->SetRangeUser(0.58, 1.42);
+	tmp->GetYaxis()->SetRangeUser(0.68, 1.32);
 	tmp->GetYaxis()->CenterTitle();
 	tmp->GetYaxis()->SetTitleOffset(1.8);
-	tmp->GetYaxis()->SetTitle("Ratio to best model");
+	if ( ratioToData ) tmp->GetYaxis()->SetTitle("Ratio to data");
+	else tmp->GetYaxis()->SetTitle("Ratio to best model");
       }
       tmp->Draw("hist same E");
    }   
@@ -1438,8 +1439,8 @@ void LTF_ROOTTools::plotLiTeFit(LTF::LiTeFit& fit, const vector<double>& bins,
    TH1D* data_clone = (TH1D*)data->Clone("data_clone");
    for ( int i = 1; i <= data->GetNbinsX(); i++ ) {
      data_clone->SetBinError(i, data_clone->GetBinError(i) / data_clone->GetBinContent(i) );
-     //data_clone->SetBinContent(i, data_clone->GetBinContent(i) / TheoFit->GetBinContent(i) );
-     data_clone->SetBinContent(i, 1.0  ); // data ratio
+     if (ratioToData) data_clone->SetBinContent(i, 1.0  );
+     else data_clone->SetBinContent(i, data_clone->GetBinContent(i) / TheoFit->GetBinContent(i) );
    }
    data_clone->Draw("e0same");
 
@@ -1454,29 +1455,29 @@ void LTF_ROOTTools::plotLiTeFit(LTF::LiTeFit& fit, const vector<double>& bins,
    TheoFit->SetLineColor(923);
    TheoFit->SetLineWidth(4);
    TheoFit->SetLineStyle(2);
-   TheoFit->Draw("histsame");
+   if (!ratioToData) TheoFit->Draw("histsame");
 
    TLegend legend(0.68,0.5,0.94,0.9,"","NDC");
    //legend.SetNColumns(3);
    legend.SetFillStyle(0);
    legend.SetBorderSize(0);
    legend.SetMargin(0.15);
-   legend.AddEntry(data,"Data","E0P");
+   legend.AddEntry(data,"Pseudo-data m_{t} = 172.50 GeV","E0P");
    for ( int iref = 0 ; iref<reference_values.size() ; iref++ ) {
-      legend.AddEntry(templates[iref],Form("Template m_{t}=%6.2f",reference_values[iref]),"FL");
+      legend.AddEntry(templates[iref],Form("Template m_{t}=%6.2f GeV",reference_values[iref]),"FL");
    }
-   legend.AddEntry(TheoFit,"Estimated best model","L");
+   if (!ratioToData) legend.AddEntry(TheoFit,"Estimated best model","L");
    legend.Draw();
 
    TLatex text;
    text.SetNDC();
    text.SetTextAlign(13);
    text.DrawLatex(0.2,0.88,"#sqrt{s} = 13 TeV, Pseudo-data");
-   text.DrawLatex(0.2,0.84,"Fit result:");
-   text.DrawLatex(0.2,0.80,Form("m_{fit} =  %.2f",fit.ahat(0)));
-   text.DrawLatex(0.3,0.80,Form("+/- %.2f (stat.)",std::sqrt(fit.Vsource.find("STAT_DATA")->second(0,0))));
-   text.DrawLatex(0.3,0.76,Form("+/- %.2f (exp.)",std::sqrt(std::pow(fit.ahat_errorFit(0),2)-fit.Vsource.find("STAT_DATA")->second(0,0))));
-   text.DrawLatex(0.3,0.72,Form("+/- %.2f (tmpl.) GeV",fit.ahat_errorTmpl(0)));
+   //text.DrawLatex(0.2,0.84,"Fit result:");
+   //text.DrawLatex(0.2,0.80,Form("m_{fit} =  %.2f",fit.ahat(0)));
+   //text.DrawLatex(0.3,0.80,Form("+/- %.2f (stat.)",std::sqrt(fit.Vsource.find("STAT_DATA")->second(0,0))));
+   //text.DrawLatex(0.3,0.76,Form("+/- %.2f (exp.)",std::sqrt(std::pow(fit.ahat_errorFit(0),2)-fit.Vsource.find("STAT_DATA")->second(0,0))));
+   //text.DrawLatex(0.3,0.72,Form("+/- %.2f (tmpl.) GeV",fit.ahat_errorTmpl(0)));
 
    //this->ahat_errorFit   = ahat_errorFit.cwiseSqrt().eval();
    //this->ahat_errorExt   = ahat_errorExt.cwiseSqrt().eval();
@@ -1537,7 +1538,7 @@ void LTF_ROOTTools::plotLiTeFit(LTF::LiTeFit& fit, const vector<double>& bins,
    TH1D* h_cheb_sign_ratio= file->Get<TH1D>("h_cheb_sign_ratio");
    TH2D* h_cheb2_sign_cheb3_sign= file->Get<TH2D>("h_cheb2_sign_cheb3_sign");
    TH2D* h_chisq_ratio_cheb2_sign= file->Get<TH2D>("h_chisq_ratio_cheb2_sign");
-   
+   vector<double> chi_sq_lin = {};
    for ( int ibin = 0 ; ibin<fit.Dt.size() ; ibin++ ) {
      TGraphErrors* gdata = new TGraphErrors();
      if ( doLinTransform ) gdata->SetPoint(0,linTransform(fit.ahat(0)),fit.Dt(ibin));
@@ -1557,12 +1558,16 @@ void LTF_ROOTTools::plotLiTeFit(LTF::LiTeFit& fit, const vector<double>& bins,
        graph = MakeTGraph(fit.M.col(1),ibin,fit.Y,fit.SysY);
      }
      
-     TFitResultPtr resPol1 = graph->Fit("pol1","SQ0"); // weighted fit takes uncertainties into account, to neglect weights (set all weights to 1) use option "W"
+     TFitResultPtr resPol1 = graph->Fit("pol1","SQ0", "", 170, 175); // weighted fit takes uncertainties into account, to neglect weights (set all weights to 1) use option "W"
      TMatrixDSym covPol1 = resPol1->GetCovarianceMatrix();
      TF1* pol1 = (TF1*)graph->GetFunction("pol1")->Clone("pol1");
      pol1->SetLineColor(kBlue+3);
      pol1->SetLineStyle(1);
      pol1->SetLineWidth(2);
+
+     TF1 *fLinExt = (TF1*)pol1->Clone("fLinExt");
+     fLinExt->SetRange(graph->GetXaxis()->GetXmin(), graph->GetXaxis()->GetXmax());
+     fLinExt->SetLineStyle(2);
      
      TFitResultPtr resPol2 = graph->Fit("pol2","SQ0");
      TF1* pol2 = (TF1*)graph->GetFunction("pol2")->Clone("pol2");
@@ -1576,7 +1581,7 @@ void LTF_ROOTTools::plotLiTeFit(LTF::LiTeFit& fit, const vector<double>& bins,
      if ( fit.GetLogNormal() ) 
        graph->SetTitle((";"+referencename+";log("+yaxistitle+")").c_str()); // log(value/unit)
      else
-       graph->SetTitle((";"+referencename+";"+yaxistitle).c_str());
+       graph->SetTitle((";Reference value #dot{m}_{t} [GeV];"+yaxistitle).c_str());
      
      TF1* f1log = NULL;
      if ( fit.GetLogNormal() ) {
@@ -1603,17 +1608,23 @@ void LTF_ROOTTools::plotLiTeFit(LTF::LiTeFit& fit, const vector<double>& bins,
      }
      
      if ( gdata->GetY()[0] > 0 ) graph->SetMinimum(0);
-     
+
+     int textsize = 24;
+     graph->GetYaxis()->SetTitleSize(textsize);
+     graph->GetYaxis()->SetLabelSize(textsize);
+     graph->GetXaxis()->SetTitleSize(textsize);
+     graph->GetXaxis()->SetLabelSize(textsize);
      graph->SetMaximum( max(gdata->GetY()[0],max(graph->GetY()[0],graph->GetY()[graph->GetN()-1]))*1.2);
-     graph->GetYaxis()->SetRangeUser(min(gdata->GetY()[0],max(graph->GetY()[0],graph->GetY()[graph->GetN()-1]))*0.6,
-				     max(gdata->GetY()[0],max(graph->GetY()[0],graph->GetY()[graph->GetN()-1]))*1.2);
+     graph->GetYaxis()->SetRangeUser(min(gdata->GetY()[0],min(graph->GetY()[0],graph->GetY()[graph->GetN()-1]))*0.9,
+				     max(gdata->GetY()[0],max(graph->GetY()[0],graph->GetY()[graph->GetN()-1]))*1.1);
      graph->Draw("APE0");
      if ( fit.GetLogNormal() )
        f1log->Draw("Lsame");
      else {
        //f1->Draw("Lsame");
-       pol1->Draw("Lsame");
        pol2->Draw("Lsame");
+       fLinExt->Draw("Lsame");
+       pol1->Draw("Lsame");
      }
      //graph->GetFunction("pol1")->Draw("Lsame");
      if ( reference_values.size()+1<= 6 ) 
@@ -1643,41 +1654,49 @@ void LTF_ROOTTools::plotLiTeFit(LTF::LiTeFit& fit, const vector<double>& bins,
      }
      
      
-     //if ( ibin==0 ) {
-     //double xmin = fit.GetLogNormal() ? 0.36 : 0.45;
-     TLegend legend(0.55,0.68,0.96,0.94,"","NDC");
-     legend.SetFillStyle(0);
-     legend.SetBorderSize(0);
-     legend.AddEntry(data,"Data","E0P");
-     legend.AddEntry(graph,"Templates","PE0");
-     if ( fit.GetLogNormal() ) {
-       legend.AddEntry(graph->GetFunction("pol1"),"Linear log(model)","L");
-       legend.AddEntry(f1log,"#scale[0.9]{Linearized model #scale[0.7]{(unused)}}","L");
+     if ( ibin==0 ) {
+       //double xmin = fit.GetLogNormal() ? 0.36 : 0.45;
+       TLegend legend(0.65,0.74,0.96,0.96,"","NDC");
+       legend.SetFillStyle(0);
+       legend.SetBorderSize(0);
+       legend.SetMargin(0.08);
+       legend.SetTextSize(textsize);
+			      
+       legend.AddEntry(data,"Pseudo-data","E0P");
+       legend.AddEntry(graph,"Templates","PE0");
+       if ( fit.GetLogNormal() ) {
+	 legend.AddEntry(graph->GetFunction("pol1"),"Linear log(model)","L");
+	 legend.AddEntry(f1log,"#scale[0.9]{Linearized model #scale[0.7]{(unused)}}","L");
+       }
+       else {
+	 //legend.AddEntry(pol1,Form("Linearized model ( #chi^{2} / ndf = %.3f / %d)", pol1->GetChisquare(),graph->GetN()-2-2),"L");
+	 legend.AddEntry(pol1,"Linearized model","L");
+	 legend.AddEntry(fLinExt, "Linear extrapolation", "L");
+         //legend.AddEntry(pol2,Form("Quadratic model, ( #chi^{2} / ndf = %.3f / %d)", pol2->GetChisquare(),graph->GetN()-3),"L");
+	 legend.AddEntry(pol2,"Quadratic model", "L");
+	 //legend.AddEntry(pol2,Form("p0 = %.3f +/- %.3f)", pol2->GetParameter(0), pol2->GetParError(0)),"");
+	 //legend.AddEntry(pol2,Form("p1 = %.3f +/- %.3f)", pol2->GetParameter(1), pol2->GetParError(1)),"");
+	 //legend.AddEntry(pol2,Form("p2 = %.3f +/- %.3f)", pol2->GetParameter(2), pol2->GetParError(2)),"");
+	 
+	 //legend.AddEntry(pol2,Form(" (#chi^{2}_{quad}*ndf_{lin}) / (#chi^{2}_{lin}*ndf_{quad})  = %.3f )",
+	 //			   (pol2->GetChisquare()*(graph->GetN()-2))/(pol1->GetChisquare()*(graph->GetN()-3))),"");
+	 if (doFitCheb) legend.AddEntry(pol2,Form("Cheb. 2: p2err/p2 = %.3f", cheb2_sign),"");
+	 if (doFitCheb) legend.AddEntry(pol2,Form("Cheb. 3: p3err/p3 = %.3f", cheb3_sign),"");
+       }
+       legend.DrawClone();
      }
-     else {
-       legend.AddEntry(pol1,Form("Linearized model ( #chi^{2} / ndf = %.3f / %d)", pol1->GetChisquare(),graph->GetN()-2),"L");
-       legend.AddEntry(pol2,Form("Quadratic model, ( #chi^{2} / ndf = %.3f / %d)", pol2->GetChisquare(),graph->GetN()-3),"L");
-       legend.AddEntry(pol2,Form("p0 = %.3f +/- %.3f)", pol2->GetParameter(0), pol2->GetParError(0)),"");
-       legend.AddEntry(pol2,Form("p1 = %.3f +/- %.3f)", pol2->GetParameter(1), pol2->GetParError(1)),"");
-       legend.AddEntry(pol2,Form("p2 = %.3f +/- %.3f)", pol2->GetParameter(2), pol2->GetParError(2)),"");
-       
-       legend.AddEntry(pol2,Form(" (#chi^{2}_{quad}*ndf_{lin}) / (#chi^{2}_{lin}*ndf_{quad})  = %.3f )",
-				 (pol2->GetChisquare()*(graph->GetN()-2))/(pol1->GetChisquare()*(graph->GetN()-3))),"");
-       if (doFitCheb) legend.AddEntry(pol2,Form("Cheb. 2: p2err/p2 = %.3f", cheb2_sign),"");
-       if (doFitCheb) legend.AddEntry(pol2,Form("Cheb. 3: p3err/p3 = %.3f", cheb3_sign),"");
-     }
-     legend.DrawClone();
-     
      TLatex text;
      text.SetNDC();
      text.SetTextAlign(11);
+     text.SetTextSize(textsize);
      //text.DrawLatex(0.20,0.93,Form("%3.1f_{ }<_{ }|y|_{ }<_{ }%3.1f",input_table["ylow"][ibin],input_table["yhigh"][ibin]));
-     TString infotext = "_{ }<_{ }" + xaxistitle + "_{ }<_{ }";
-     infotext.Prepend(Form("%3.0f", bins[ibin]));
-     infotext.Append(Form("%3.0f", bins[ibin+1]));
-     infotext.Append("_{}");
-     text.DrawLatex(0.20,0.93, infotext);
-     
+     //TString infotext = "_{ }<_{ }" + xaxistitle + "_{ }<_{ }";
+     //infotext.Prepend(Form("%3.0f", bins[ibin]));
+     //infotext.Append(Form("%3.0f", bins[ibin+1]));
+     //infotext.Append("_{}");
+     TString infotext = Form("Bin number %d", ibin+1);
+     text.DrawLatex(0.20,0.23, infotext);
+     chi_sq_lin.push_back(pol1->GetChisquare());
      c1.Print(ps_name);
      
      
@@ -1710,6 +1729,84 @@ void LTF_ROOTTools::plotLiTeFit(LTF::LiTeFit& fit, const vector<double>& bins,
    file->Close();
     
 
+   // ---------------------------------------------- //
+   // Distribution of chi squares of the linear fit
+   // ---------------------------------------------- //
+   TH1D *hChi2 = new TH1D("hChi2", ";#chi^{2};Number of entries", 11, 0, 11);
+   for (auto val: chi_sq_lin) hChi2->Fill(val);
+
+   int ndf_lin = 4;
+   double binW = hChi2->GetBinWidth(1);
+      
+   TF1 *fChi2 = new TF1("fChi2",
+			[](double *x, double *p) { return p[0] * ROOT::Math::chisquared_pdf(x[0], p[1]); },
+			0, 20, 2);
+   fChi2->SetParNames("Norm", "ndf_lin");
+   fChi2->SetParameters(hChi2->GetEntries() * binW, ndf_lin);
+
+   TFitResultPtr r = hChi2->Fit(fChi2, "LS");
+
+   hChi2->SetMarkerStyle(20);
+   hChi2->SetLineColor(kBlack);
+   hChi2->GetXaxis()->SetTitleSize(24);
+   hChi2->GetXaxis()->SetLabelSize(24);
+   hChi2->GetYaxis()->SetTitleSize(24);
+   hChi2->GetYaxis()->SetLabelSize(24);
+   hChi2->Draw("E X0");
+   fChi2->SetLineColor(kRed+1);
+   fChi2->SetLineWidth(2);
+   fChi2->Draw("same");
+   
+   // Legend
+   auto leg = new TLegend(0.65, 0.88, 0.92, 0.94);
+   leg->SetBorderSize(0);
+   leg->SetFillStyle(0);
+   leg->SetTextSize(24);
+   leg->AddEntry(hChi2, "#chi^{2} of linear fits", "pe");
+   leg->AddEntry(fChi2, "#chi^{2} distribution fit", "l");
+   leg->Draw();
+
+
+   TLatex lat;
+   lat.SetNDC();          // coordinates are fractions of the pad
+   lat.SetTextSize(24);
+   lat.SetTextAlign(12);  // left-aligned, vertically centred
+
+   double xt = 0.62, yt = 0.76, dy = 0.042;
+
+   lat.DrawLatex(xt, yt,
+		 "f(#chi^{2}) = N #frac{(#chi^{2})^{k/2-1} e^{-#chi^{2}/2}}{2^{k/2} #Gamma(k/2)}");
+
+   double y0 = yt - 1.5*dy;   // extra gap after the fraction
+   //lat.DrawLatex(xt, y0,        Form("Entries = %.0f", hChi2->GetEntries()));
+   lat.DrawLatex(xt, y0,   Form("N = %.1f #pm %.1f", fChi2->GetParameter(0), fChi2->GetParError(0)));
+   if (r->IsParameterFixed(1))
+     lat.DrawLatex(xt, y0 - 1*dy, Form("k = %.0f (fixed)", fChi2->GetParameter(1)));
+   else
+     lat.DrawLatex(xt, y0 - 1*dy, Form("k = %.2f #pm %.2f", fChi2->GetParameter(1), fChi2->GetParError(1)));
+   lat.DrawLatex(xt, y0 - 2*dy, Form("Fit quality: #chi^{2}/ndf = %.1f / %d", fChi2->GetChisquare(), fChi2->GetNDF()-2));
+
+   //   // Panel with the fit parameters
+   //   auto pave = new TPaveText(0.55, 0.55, 0.88, 0.76, "NDC");
+   //   pave->SetBorderSize(1);
+   //   pave->SetFillColor(kWhite);
+   //   pave->SetTextAlign(12);
+   //   pave->SetTextSize(0.033);
+   //   pave->AddText(Form("Entries = %.0f", hChi2->GetEntries()));
+   //   pave->AddText(Form("Norm = %.1f #pm %.1f", fChi2->GetParameter(0), fChi2->GetParError(0)));
+   //   if (r->IsParameterFixed(1))
+   //     pave->AddText(Form("ndf = %.0f (fixed)", fChi2->GetParameter(1)));
+   //   else
+   //     pave->AddText(Form("ndf = %.2f #pm %.2f", fChi2->GetParameter(1), fChi2->GetParError(1)));
+   //   pave->AddText(Form("Fit quality: #chi^{2}/ndf = %.1f / %d", fChi2->GetChisquare(), fChi2->GetNDF()));
+   //   pave->Draw();
+   
+   //hChi2->Fit(fChi2, "L");   // likelihood fit: the tail bins have few entries
+   //hChi2->Draw("E");
+   c1.Print(ps_name);
+
+
+   
     // ---------------------------------------------- //
     //   chisq plot
     // ---------------------------------------------- //
@@ -1856,31 +1953,28 @@ void LTF_ROOTTools::plotLiTeFit_2D(const LTF::LiTeFit& fit, const vector<double>
    // ---------------------------------------------- //
    // main plot
    // ---------------------------------------------- //
-   vector<Color_t> colors = {kCyan-9, kGray+1, kYellow-6, kOrange+7, kOrange-7, kViolet+1, kGray, kRed+1, kOrange-3, kBlue+7};
+   vector<Color_t> colors = {kRed+2, kCyan-9, kGray+1, kYellow-6, kBlue+7, kOrange+7, kViolet+1, kGray, kOrange-7,  kRed+1, kOrange-3, kBlue+7};
    //int colors = {kP10Blue, kP10Red, kP10Yellow, kP10Gray, kP10Violet, kP10Brown, kP10Orange, kP10Green, kP10Ash, kP10Cyan};
-   cout<<colors[0]<<endl;
    for ( int iref = 0 ; iref<reference_values1.size() ; iref++ ) {
       templates[iref]->SetLineWidth(2);
       if ( iref == 0 ) {
          templates[0]->SetTitle("Linear Template Fit;Observable [unit]; Value [unit]");
-         templates[0]->SetLineColor(kRed+2);
+         templates[0]->SetLineColor(iref);
          templates[0]->SetMinimum(0);
          templates[0]->SetMaximum(templates[0]->GetMaximum()*1.7);
          templates[0]->SetLineWidth(3);
          templates[0]->DrawClone("hist");
       }
-      else if ( iref==reference_values1.size()-1) {
-         templates[iref]->SetFillColorAlpha(kBlue,0.15);
-         templates[iref]->SetLineColor(kBlue+2);
-         templates[iref]->SetLineWidth(3);
-         templates[iref]->Draw("histsame");
-      }
+      //else if ( iref==reference_values1.size()-1) {
+      //   templates[iref]->SetFillColorAlpha(kBlue,0.15);
+      //   templates[iref]->SetLineColor(kBlue+2);
+      //   templates[iref]->SetLineWidth(3);
+      //   templates[iref]->Draw("histsame");
+      //}
       else {
-         //int color = iref+1;
-	 //if (color >= 10 ) color=(color-10)*2+28;
-	 templates[iref]->SetLineColor(colors[iref-1]);
-	 //templates[iref]->SetFillColorAlpha(color,0.08);
-         templates[iref]->Draw("histsame");
+	templates[iref]->SetLineColor(colors[iref]);
+	//templates[iref]->SetFillColorAlpha(color,0.08);
+	templates[iref]->Draw("histsame");
       }
    }   
    templates[0]->SetFillColorAlpha(kRed,0.15);
