@@ -4,6 +4,7 @@
 # Ignore all .log files
 log.*.txt
 *.tex
+nohup.out
 
 # Ignore a folder
 files/
